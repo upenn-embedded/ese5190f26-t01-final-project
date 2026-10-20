@@ -1,19 +1,33 @@
 # Final Project
 
 Notes from meeting:
-- Need to include ADC in some way
-    - Headlight on the front that gets brighter as a photoresistor gets covered?
-    -  Strain gauge on fin
-- Need two inputs
-    - IMU
-    - Photoresistor headlight?
-- Need two outputs
-    - One output are all of the motors
-    - Another output is an LCD screen that has a visual representation of how the rocket is tilted
-    - Ring of LEDs around the tip to convey how far off from center the rocket is tilted
+Requirements:
+Topics (at least three):
 - Power management
 - Timers
 - Advanced topics: bluetooth communication between computer and rocket, replace uart, make it wireless
+
+Output devices (Need two):
+- All our motors
+- An LCD screen that has a visual representation of how the rocket is tilted
+- Ring of LEDs around the tip to convey how far off from center the rocket is tilted
+
+Input devices (Need two):
+- IMU
+- Photoresistor headlight?
+
+Analog sensor (ADC):
+- Headlight on the front that gets brighter as a photoresistor gets covered?
+- Strain gauge on fin
+
+Serial Communication (I2C or SPI):
+- Using I2C for motors
+
+Complexity:
+- It does exceed the complexity of Lab 3...
+
+Integration:
+- Main focus will be on getting this to be very pretty. No USB plugged into the computer, bluetooth connection to LCD displaying the position of the rocket. Motors and IMU all packaged within the rocket.
 
 **Team Number:**
 01
