@@ -56,6 +56,10 @@ https://github.com/upenn-embedded/ese5190f26-t01-final-project
 ### 4. Design Sketches
 
 ### 5. Software Requirements Specification (SRS)
+- Motor drivers
+- IMU Comms
+- ADC Comms from analog sensor
+- IMU -> motor output
 
 **5.1 Definitions, Abbreviations**
 
