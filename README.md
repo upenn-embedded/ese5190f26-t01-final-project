@@ -1,5 +1,20 @@
 # Final Project
 
+Notes from meeting:
+- Need to include ADC in some way
+    - Headlight on the front that gets brighter as a photoresistor gets covered?
+    -  Strain gauge on fin
+- Need two inputs
+    - IMU
+    - Photoresistor headlight?
+- Need two outputs
+    - One output are all of the motors
+    - Another output is an LCD screen that has a visual representation of how the rocket is tilted
+    - Ring of LEDs around the tip to convey how far off from center the rocket is tilted
+- Power management
+- Timers
+- Advanced topics: bluetooth communication between computer and rocket, replace uart, make it wireless
+
 **Team Number:**
 01
 
