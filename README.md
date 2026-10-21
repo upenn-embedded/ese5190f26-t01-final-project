@@ -40,7 +40,11 @@ Our project is a rocket stabilization system that uses an IMU to detect changes 
 
 
 **5.1 Definitions, Abbreviations**
+
+
 IMU - Inertial Measurement Unit
+
+
 I2C - Inter-Intergrated Circuit
  
 
@@ -65,8 +69,14 @@ I2C - Inter-Intergrated Circuit
 
 
 MCU - Microcontroller Unit
+
+
 IMU - Inertial Measurement Unit
+
+
 I2C - Inter-Intergrated Circuit
+
+
 USART - Universal Synchronous/Asynchronous Receiver Transmitter 
 
 
