@@ -26,7 +26,9 @@ https://github.com/upenn-embedded/ese5190f26-t01-final-project
 
 
 ### 1. Abstract
+
 Our project is a rocket stabilization system that uses an IMU to detect changes in the rocket’s position and orientation. The rocket will consist of a nose cone, a cylindrical body and four fins, each controlled by individual servo motors. When the rocket is tilted, the IMU will measure the acceleration and angular velocity and the ATMega will use these measurements to adjust the fins. A photoresistor will enable or disable the fin movement based on surrounding light. The system will communicate with a laptop through Bluetooth to display IMU measurements, photoresistor readings and the desired fin positions.
+
 ### 2. Motivation
 
 
