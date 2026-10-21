@@ -47,28 +47,15 @@ I2C - Inter-Intergrated Circuit
 **5.2 Functionality**
 
 
-| SRS-01 | The software will create pulses for each individual servo motor every 20 milliseconds.
-
-
-| SRS-02 | The software will switch between manual and automatic mode when the user presses the button.
-
-
-| SRS–03 | The IMU’s acceleration and angular velocity will be read through I2C communication every 20 milliseconds.
-
-
-| SRS-04 | In automatic mode, the software will calculate the desired positions of the four fins based on the measured tilt every 20 milliseconds.
-
-
-| SRS-05 | In manual mode the software will measure the voltages of the slider using the ADC every 20 milliseconds. 
-
-
-| SRS-06 | In manual mode, the software will calculate the desired positions of the four fins based on the slider readings tilt every 20 milliseconds.
-
-
-| SRS-07 | The software will transmit IMU measurements, and the desired fin positions to the laptop through Bluetooth 5 times a second.
-
-
-| SRS-08 | Computer will display a vectorized example of the rockets position in space.  |
+| ID      |                                                                                                 Description                                                                                                 |
+|---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| SRS-01  | The software shall use PWM to send pulses to each individual servo motor every 20 milliseconds.                                                                                                             |
+| SRS-02  | The software shall switch between manual and automatic mode when the user presses the button.                                                                                                               |
+| SRS-03  | Angular velocity shall be calculated by reading the LSM6D50 outputs through I2C communication every 20 milliseconds.                                                                                        |
+| SRS-04  | In automatic mode, the software shall calculate the desired positions of the four fins based on the measured gyroscope and accelerometer data every 20 milliseconds.                                        |
+| SRS-05  | In manual mode the software shall measure the voltages of the potentiometer using the ADC every 20 milliseconds. It shall then calculate the desired positions of the four canards based on these readings. |
+| SRS-06  | The software shall transmit IMU measurements, and the desired canard positions to the laptop through Bluetooth at a 9600 baud rate.                                                                         |
+| SRS-07  | Computer should display a vectorized example of the rockets orientation in space.                                                                                                                           |
 
 
 ### 6. Hardware Requirements Specification (HRS)
