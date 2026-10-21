@@ -31,6 +31,7 @@ Our project is a rocket stabilization system that uses an IMU to detect changes 
 
 ### 2. Motivation
 
+Within the world of hobby rocketry
 
 ### 3. System Block Diagram
 
