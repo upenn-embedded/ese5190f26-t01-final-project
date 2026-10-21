@@ -45,6 +45,8 @@ I2C - Inter-Intergrated Circuit
  
 
 **5.2 Functionality**
+
+
 | SRS-01 | The software will create pulses for each individual servo motor every 20 milliseconds.
 
 
@@ -84,24 +86,14 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 **6.2 Functionality**
 
 
-| ID     | Description                                                                                                                        |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° offcenter.|
-
-
-| HRS-02 | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the body. |
-
-
-| HRS-03 | The MCU will then communicate with a PC via a bluetooth module over USART1 at a baud of 9600.  |
-
-
-| HRS-04 | All devices will be powered by a battery supply, using an LDO to supply 5V to our MCU.|
-
-
-| HRS-05 | There will be a button on the rocket that changes the mode from being controlled by the IMU vs. a manual mode. The manual mode will be controlled by a linear slider that sets the position of the canards. An LED will indicate selected mode.   |
-
-
-| HRS-06 | Entire structure will then be self-contained. All electronics mounted inside of the rocket.   |
+| ID      |                                                                                                                   Description                                                                                                                   |
+|---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| HRS-01  | The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° offcenter.                                                                                                                                     |
+| HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the body.                                                                                                                               |
+| HRS-03  | The MCU will then communicate with a PC via a bluetooth module over USART1 at a baud of 9600.                                                                                                                                                   |
+| HRS-04  | All devices will be powered by a battery supply, using an LDO to supply 5V to our MCU.                                                                                                                                                          |
+| HRS-05  | There will be a button on the rocket that changes the mode from being controlled by the IMU vs. a manual mode. The manual mode will be controlled by a linear slider that sets the position of the canards. An LED will indicate selected mode. |
+| HRS-06  | Entire structure will then be self-contained. All electronics mounted inside of the rocket.                                                                                                                                                     |
 
 
 ### 7. Bill of Materials (BOM)
