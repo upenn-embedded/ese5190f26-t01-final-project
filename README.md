@@ -6,7 +6,7 @@
 
 
 **Team Name:**
-Houston, we have a problem
+Houston, we have a problem.
 
 
 | Team Member Name | Email Address                 |
@@ -32,20 +32,26 @@ Our project is a rocket stabilization system that uses an IMU to detect changes 
 
 ### 2. Motivation
 
-TEST
 
 Within the world of amateur rocketry, there is seldom a widely available system to control a rocket in flight. Manufacturing variations during fin construction can cause unwanted flight characteristics such as excessive rolling or deviations from the expected flight path, both of which can cause adverse effects to the mission. Within the northeastern United States, where altitude ceilings and recovery radii remain lower and smaller than their western counterparts, the use case for a control system to stabilize and guide a rocket to a desired point at apogee such that the eventual landing location can be controlled is particularly compelling. Furthermore, some particular launch sites have unique hazards within the recovery zone such as roads, power lines, or waterways. Once again, there is immense value in having a deterministic way of avoiding such hazards.
 
-TEST
 
 ### 3. System Block Diagram
-![alt text](<system block diagram.png>)
+![System Block Diagram](proposal_images/system_block_diagram.png)
 
 ### 4. Design Sketches
 
 **(Sketch 1): An overview of the final demo product including canards.**
 
-![upper section of the rocket]
+![Sketch 1](proposal_images/openrocket_overview.png)
+
+**(Sketch 2): Fin and servo Solidworks assembly**
+
+![Sketch 2](proposal_images/servo_fin_mate.png)
+
+**(Sketch 3): Fin and Servo mounting config**
+
+![Sketch 3](proposal_images/servo_fin_interface.png)
 
 
 ### 5. Software Requirements Specification (SRS)
@@ -59,6 +65,8 @@ IMU: Inertial Measurement Unit
 PWM: Pulse Width Modulation
 
 I2C: Inter-Intergrated Circuit
+
+ADC: Analog to Digital Converter
  
 
 **5.2 Functionality**
@@ -101,7 +109,7 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 | HRS-01  | The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° offcenter.                                                                                                                                     |
 | HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.                                                                                                                               |
 | HRS-03  | The MCU will then communicate with a PC via a bluetooth module over USART1 at a baud of 9600.                                                                                                                                                   |
-| HRS-04  | All devices will be powered by a battery supply, using an LDO to supply 5V to our MCU.                                                                                                                                                          |
+| HRS-04  | All devices will be powered by a battery supply, using power regulation to supply 5V to our MCU.                                                                                                                                                          |
 | HRS-05  | There will be a button on the rocket that changes the mode from being controlled by the IMU vs. a manual mode. The manual mode will be controlled by a linear slider that sets the position of the canards. An LED will indicate selected mode. |
 | HRS-06  | Entire structure will then be self-contained. All electronics mounted inside of the rocket.                                                                                                                                                     |
 
