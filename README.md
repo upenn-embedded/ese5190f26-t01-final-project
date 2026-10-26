@@ -42,6 +42,10 @@ TEST
 
 ### 4. Design Sketches
 
+**(Sketch 1): An overview of the final demo product including canards.**
+
+![upper section of the rocket]
+
 
 ### 5. Software Requirements Specification (SRS)
 
