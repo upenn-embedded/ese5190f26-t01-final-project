@@ -38,7 +38,7 @@ Within the world of amateur rocketry, there is seldom a widely available system 
 TEST
 
 ### 3. System Block Diagram
-
+![alt text](<system block diagram.png>)
 
 ### 4. Design Sketches
 
@@ -112,19 +112,22 @@ For an up to date list, please check the below link.
 https://docs.google.com/spreadsheets/d/1Jl1xVF6mrS4WouteFimmm5RiYuiz2U0vv0Pc9HHv7-8/edit?gid=0#gid=0
 
 ### 8. Final Demo Goals
-
+Be able to successfully actuate motors both in a manual control and IMU control mode. Can transmit information about its position in space in real time through a bluetooth module connected to a laptop.
 
 
 
 ### 9. Sprint Planning
 
 
+
 | Milestone  | Functionality Achieved | Distribution of Work |
 | ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+| Sprint #1  | Establish MCU and IMU communication using I2C. Demonstrate the
+code reads IMU measurements, slider position, and button press.                |                      |
+| Sprint #2  |  All servo motors are controlled using the slider                      |                      |
+| MVP Demo   | Automatic fin control and Bluetooth connected
+                       |                      |
+| Final Demo | All parts mechanically integrated into a singular unit. Controls functionality shall be fully achieved. |                      |
 
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
