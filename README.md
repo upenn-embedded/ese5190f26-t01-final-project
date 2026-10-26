@@ -31,7 +31,11 @@ Our project is a rocket stabilization system that uses an IMU to detect changes 
 
 ### 2. Motivation
 
-Within the world of hobby rocketry
+TEST
+
+Within the world of amateur rocketry, there is seldom a widely available system to control a rocket in flight. Manufacturing variations during fin construction can cause unwanted flight characteristics such as excessive rolling or deviations from the expected flight path, both of which can cause adverse effects to the mission. Within the northeastern United States, where altitude ceilings and recovery radii remain lower and smaller than their western counterparts, the use case for a control system to stabilize and guide a rocket to a desired point at apogee such that the eventual landing location can be controlled is particularly compelling. Furthermore, some particular launch sites have unique hazards within the recovery zone such as roads, power lines, or waterways. Once again, there is immense value in having a deterministic way of avoiding such hazards.
+
+TEST
 
 ### 3. System Block Diagram
 ![alt text](<system block diagram.png>)
@@ -45,10 +49,11 @@ Within the world of hobby rocketry
 **5.1 Definitions, Abbreviations**
 
 
-IMU - Inertial Measurement Unit
+IMU: Inertial Measurement Unit
 
+PWM: Pulse Width Modulation
 
-I2C - Inter-Intergrated Circuit
+I2C: Inter-Intergrated Circuit
  
 
 **5.2 Functionality**
@@ -62,7 +67,7 @@ I2C - Inter-Intergrated Circuit
 | SRS-04  | In automatic mode, the software shall calculate the desired positions of the four fins based on the measured gyroscope and accelerometer data every 20 milliseconds.                                        |
 | SRS-05  | In manual mode the software shall measure the voltages of the potentiometer using the ADC every 20 milliseconds. It shall then calculate the desired positions of the four canards based on these readings. |
 | SRS-06  | The software shall transmit IMU measurements, and the desired canard positions to the laptop through Bluetooth at a 9600 baud rate.                                                                         |
-| SRS-07  | Computer should display a vectorized example of the rockets orientation in space.                                                                                                                           |
+| SRS-07  | Computer should display a vectorized example of the rocket's orientation in space.                                                                                                                           |
 
 
 ### 6. Hardware Requirements Specification (HRS)
@@ -89,7 +94,7 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 | ID      |                                                                                                                   Description                                                                                                                   |
 |---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | HRS-01  | The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° offcenter.                                                                                                                                     |
-| HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the body.                                                                                                                               |
+| HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.                                                                                                                               |
 | HRS-03  | The MCU will then communicate with a PC via a bluetooth module over USART1 at a baud of 9600.                                                                                                                                                   |
 | HRS-04  | All devices will be powered by a battery supply, using an LDO to supply 5V to our MCU.                                                                                                                                                          |
 | HRS-05  | There will be a button on the rocket that changes the mode from being controlled by the IMU vs. a manual mode. The manual mode will be controlled by a linear slider that sets the position of the canards. An LED will indicate selected mode. |
@@ -98,7 +103,9 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 
 ### 7. Bill of Materials (BOM)
 
-[Bill of Materials](5190_T1_BOM.xlsx)
+For an up to date list, please check the below link.
+
+https://docs.google.com/spreadsheets/d/1Jl1xVF6mrS4WouteFimmm5RiYuiz2U0vv0Pc9HHv7-8/edit?gid=0#gid=0
 
 ### 8. Final Demo Goals
 Be able to successfully actuate motors both in a manual control and IMU control mode. Can transmit information about its position in space in real time through a bluetooth module connected to a laptop.
