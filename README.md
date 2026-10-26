@@ -127,17 +127,12 @@ Be able to successfully actuate motors both in a manual control and IMU control 
 
 ### 9. Sprint Planning
 
-
-
 | Milestone  | Functionality Achieved | Distribution of Work |
 | ---------- | ---------------------- | -------------------- |
-| Sprint #1  | Establish MCU and IMU communication using I2C. Demonstrate the
-code reads IMU measurements, slider position, and button press.                |                      |
-| Sprint #2  |  All servo motors are controlled using the slider. Read slider using ADC, implement the manual fin controls                     |                      |
-| MVP Demo   | Implement automatic fin control based on IMU measurements. Use button to switch between automatic and manual modes, transmit data via Bluetooth 
-                       |                      |
-| Final Demo | All parts mechanically integrated into a singular unit. Controls functionality shall be fully achieved. |                      |
-
+| Sprint #1  | Establish MCU and IMU communication using I2C. Demonstrate that the code reads IMU measurements, slider position, and button presses. | ZD, GH, CR |
+| Sprint #2  | Control all servo motors using the slider. Read the slider using ADC and implement manual fin controls. | ZD, GH, CR |
+| MVP Demo   | Implement automatic fin control based on IMU measurements. Use the button to switch between automatic and manual modes and transmit data via Bluetooth. | ZD, GH, CR |
+| Final Demo | Mechanically integrate all parts into a single unit. Full control functionality shall be achieved. | ZD, GH, CR |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
