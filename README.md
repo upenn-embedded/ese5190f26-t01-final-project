@@ -34,7 +34,7 @@ Our project is a rocket stabilization system that uses an IMU to detect changes 
 Within the world of hobby rocketry
 
 ### 3. System Block Diagram
-
+![alt text](<system block diagram.png>)
 
 ### 4. Design Sketches
 
@@ -98,32 +98,25 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 
 ### 7. Bill of Materials (BOM)
 
-
-| Subsystem  | Part Description                                | Manufacturer | MFR P/N | Qty. | Unit Cost | Total Cost | Status |
-|------------|-------------------------------------------------|--------------|---------|------|-----------|------------|--------|
-| Mechanical | 5in Diameter Nosecone (Von-Karmann) and Coupler | Wildman      |         |      |           |            |        |
-| Mechanical | 5in Diameter Upper Body Tube (30in length)      | Wildman      |         |      |           |            |        |
-| Electrical | ATMega328PB Development Board                   |              |         |      |           |            |        |
-| Electrical | IMU & Gyroscope Breakout Board                  |              |         |      |           |            |        |
-| Controls   | Servos                                          | Deegoo-FPV   |         |      |           |            |        |
-| Controls   | Servo Horns                                     | N/A          |         |      |           |            |        |
-| Electrical | Bluetooth Module                                |              |         |      |           |            |        |
-|            |                                                 |              |         |      |           |            |        |
+[Bill of Materials](5190_T1_BOM.xlsx)
 
 ### 8. Final Demo Goals
-
+Be able to successfully actuate motors both in a manual control and IMU control mode. Can transmit information about its position in space in real time through a bluetooth module connected to a laptop.
 
 
 
 ### 9. Sprint Planning
 
 
+
 | Milestone  | Functionality Achieved | Distribution of Work |
 | ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+| Sprint #1  | Establish MCU and IMU communication using I2C. Demonstrate the
+code reads IMU measurements, slider position, and button press.                |                      |
+| Sprint #2  |  All servo motors are controlled using the slider                      |                      |
+| MVP Demo   | Automatic fin control and Bluetooth connected
+                       |                      |
+| Final Demo | All parts mechanically integrated into a singular unit. Controls functionality shall be fully achieved. |                      |
 
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
