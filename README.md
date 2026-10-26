@@ -103,17 +103,9 @@ USART - Universal Synchronous/Asynchronous Receiver Transmitter
 
 ### 7. Bill of Materials (BOM)
 
+For an up to date list, please check the below link.
 
-| Subsystem  | Part Description                                | Manufacturer | MFR P/N | Qty. | Unit Cost | Total Cost | Status |
-|------------|-------------------------------------------------|--------------|---------|------|-----------|------------|--------|
-| Mechanical | 5in Diameter Nosecone (Von-Karmann) and Coupler | Wildman      |         |      |           |            |        |
-| Mechanical | 5in Diameter Upper Body Tube (30in length)      | Wildman      |         |      |           |            |        |
-| Electrical | ATMega328PB Development Board                   |              |         |      |           |            |        |
-| Electrical | IMU & Gyroscope Breakout Board                  |              |         |      |           |            |        |
-| Controls   | Servos                                          | Deegoo-FPV   |         |      |           |            |        |
-| Controls   | Servo Horns                                     | N/A          |         |      |           |            |        |
-| Electrical | Bluetooth Module                                |              |         |      |           |            |        |
-|            |                                                 |              |         |      |           |            |        |
+https://docs.google.com/spreadsheets/d/1Jl1xVF6mrS4WouteFimmm5RiYuiz2U0vv0Pc9HHv7-8/edit?gid=0#gid=0
 
 ### 8. Final Demo Goals
 
