@@ -120,8 +120,8 @@ Be able to successfully actuate motors both in a manual control and IMU control 
 | ---------- | ---------------------- | -------------------- |
 | Sprint #1  | Establish MCU and IMU communication using I2C. Demonstrate the
 code reads IMU measurements, slider position, and button press.                |                      |
-| Sprint #2  |  All servo motors are controlled using the slider                      |                      |
-| MVP Demo   | Automatic fin control and Bluetooth connected
+| Sprint #2  |  All servo motors are controlled using the slider. Read slider using ADC, implement the manual fin controls                     |                      |
+| MVP Demo   | Implement automatic fin control based on IMU measurements. Use button to switch between automatic and manual modes, transmit data via Bluetooth 
                        |                      |
 | Final Demo | All parts mechanically integrated into a singular unit. Controls functionality shall be fully achieved. |                      |
 
