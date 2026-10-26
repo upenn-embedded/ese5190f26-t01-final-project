@@ -47,11 +47,11 @@ Within the world of amateur rocketry, there is seldom a widely available system 
 
 **(Sketch 2): Fin and servo Solidworks assembly**
 
-![Sketch 2](proposal_images/servo_fin_mate.png)
+![Sketch 2](proposal_images/servo_fin_mate.PNG)
 
 **(Sketch 3): Fin and Servo mounting config**
 
-![Sketch 3](proposal_images/servo_fin_interface.png)
+![Sketch 3](proposal_images/servo_fin_interface.PNG)
 
 
 ### 5. Software Requirements Specification (SRS)
