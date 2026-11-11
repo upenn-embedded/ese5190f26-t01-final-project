@@ -14,7 +14,7 @@
 #include <util/delay.h>
 #include "imu/imu.h"
 #include "imu/uart.h"
-#include "onboard_imu.h"
+#include "imu/onboard_imu.h"
 
 int main(void) {
 

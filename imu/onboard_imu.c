@@ -5,9 +5,9 @@
 #include <avr/io.h>
 #include <stdio.h>
 #include <util/delay.h>
-#include "imu/imu.h"
-#include "imu/uart.h"
-#include "imu/i2c.h"
+#include "imu.h"
+#include "uart.h"
+#include "i2c.h"
 
 #define IMU_ADDR 0x6B
 
@@ -40,7 +40,7 @@ int initialized_IMU(void){
         printf("ACC  X: %d Y: %d Z: %d\r\n", ax, ay, az);
         printf("GYRO X: %d Y: %d Z: %d\r\n", gx, gy, gz);
         
-        _delay_ms(500);
+        _delay_ms(20); // delay time between measurements
     }
     return 0;
 }
