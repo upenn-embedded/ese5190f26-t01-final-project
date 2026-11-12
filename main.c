@@ -16,8 +16,28 @@
 #include "imu/uart.h"
 #include "imu/onboard_imu.h"
 
-int main(void) {
 
-    initialized_IMU();
+
+int main(void)
+{
+    // Initialize UART
+    uart_init();
+
     
+    // Initialize IMU
+    initialized_IMU();
+
+
+    while (1)
+    {
+        readIMU();
+
+        Orientation();
+        // Wait 1 second for testing
+       
+       AngularVelocity();
+        _delay_ms(20);
+    }
+
+    return 0;
 }

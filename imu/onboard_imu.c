@@ -8,39 +8,82 @@
 #include "imu.h"
 #include "uart.h"
 #include "i2c.h"
+#include <math.h>
 
 #define IMU_ADDR 0x6B
+//store the 6 measurements
+int16_t State[6];
+//store the orientation
+float orientation[2];
+//store angular velocity
+float angularVelocity[3];
 
 // IMU function to grab our x, y, and z accelerometer data as well as our x, y, z gyroscope data
-int initialized_IMU(void){
-    
+int initialized_IMU(void)
+{
     uart_init();
     printf("Starting IMU test\r\n");
 
     int init_status = IMU_init(IMU_ADDR);
-    if (init_status != 0) {
+
+    if (init_status != 0)
+    {
         printf("IMU initialization failed\r\n");
-        while (1) {
+        while (1)
+        {
             _delay_ms(500);
         }
     }
-    printf("IMU initialized successfully\r\n");
-    
-    while (1){
-    
-        int16_t ax = IMU_getAccX();
-        int16_t ay = IMU_getAccY();
-        int16_t az = IMU_getAccZ();
 
-        int16_t gx = IMU_getGyroX();
-        int16_t gy = IMU_getGyroY();
-        int16_t gz = IMU_getGyroZ();
-        
-        printf("---- Individual Reads ----\r\n");
-        printf("ACC  X: %d Y: %d Z: %d\r\n", ax, ay, az);
-        printf("GYRO X: %d Y: %d Z: %d\r\n", gx, gy, gz);
-        
-        _delay_ms(20); // delay time between measurements
-    }
+    printf("IMU initialized successfully\r\n");
+
     return 0;
 }
+void readIMU(void)
+{
+    State[0] = IMU_getAccX();
+    State[1] = IMU_getAccY();
+    State[2] = IMU_getAccZ();
+
+    State[3] = IMU_getGyroX();
+    State[4] = IMU_getGyroY();
+    State[5] = IMU_getGyroZ();
+
+    printf("ACC  X: %d Y: %d Z: %d\r\n", State[0],State[1],State[2]);
+    printf("GYRO X: %d Y: %d Z: %d\r\n", State[3],State[4],State[5]);
+}
+
+void Orientation(void)
+{
+    // Get accelerometer data from State vector
+    float ax =(float)State[0];
+    float ay =(float)State[1];
+    float az =(float)State[2];
+
+    // Calculate pitch
+    orientation[0] = atan2f(-ax, sqrtf(ay*ay + az*az))* 180.0f / 3.14159f;
+
+  //Calculate roll
+    orientation[1] = atan2f(ay,az)* 180.0f / 3.14159f;
+
+
+    printf("Pitch: %d degrees\r\n", (int)orientation[0]);
+    printf("Roll: %d degrees\r\n", (int)orientation[1]);
+}
+void AngularVelocity(void)
+{
+    //i found this sensitivity by looking through the gyroscope config in i2c.h and the datasheet
+    //= an increase of "1" =.00875 degrees per second
+    float sensitivity = 0.00875f;
+
+    angularVelocity[0] = State[3] * sensitivity;
+    angularVelocity[1] = State[4] * sensitivity;
+    angularVelocity[2] = State[5] * sensitivity;
+
+   // Display angular velocity
+    printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
+    printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
+
+    printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
+}
+
