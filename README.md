@@ -154,6 +154,8 @@ We completed the following requirements
 
 ![Scope Screenshot](sprint_images/sprint_1_srs-03.jpg)
 
+This was verified by toggling a pin on the MCU every time data was read and measuing the frequency at which the pin was toggled. Please excuse the humorous photo.
+
 **HRS-02:** The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.
 
 ![Terminal Output](sprint_images/Sprint_1.png)
