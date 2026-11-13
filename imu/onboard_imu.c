@@ -21,24 +21,23 @@ float angularVelocity[3];
 // IMU function to grab our x, y, and z accelerometer data as well as our x, y, z gyroscope data
 int initialized_IMU(void)
 {
-    uart_init();
     printf("Starting IMU test\r\n");
 
     int init_status = IMU_init(IMU_ADDR);
 
+    printf("IMU_init returned\r\n");
+
     if (init_status != 0)
     {
-        printf("IMU initialization failed\r\n");
-        while (1)
-        {
-            _delay_ms(500);
-        }
+       printf("IMU initialization failed\r\n");
+        return 1;
     }
 
     printf("IMU initialized successfully\r\n");
 
     return 0;
 }
+
 void readIMU(void)
 {
     State[0] = IMU_getAccX();
@@ -49,8 +48,8 @@ void readIMU(void)
     State[4] = IMU_getGyroY();
     State[5] = IMU_getGyroZ();
 
-    printf("ACC  X: %d Y: %d Z: %d\r\n", State[0],State[1],State[2]);
-    printf("GYRO X: %d Y: %d Z: %d\r\n", State[3],State[4],State[5]);
+   // printf("ACC  X: %d Y: %d Z: %d\r\n", State[0],State[1],State[2]);
+   // printf("GYRO X: %d Y: %d Z: %d\r\n", State[3],State[4],State[5]);
 }
 
 void Orientation(void)
@@ -67,8 +66,8 @@ void Orientation(void)
     orientation[1] = atan2f(ay,az)* 180.0f / 3.14159f;
 
 
-    printf("Pitch: %d degrees\r\n", (int)orientation[0]);
-    printf("Roll: %d degrees\r\n", (int)orientation[1]);
+   // printf("Pitch: %d degrees\r\n", (int)orientation[0]);
+   // printf("Roll: %d degrees\r\n", (int)orientation[1]);
 }
 void AngularVelocity(void)
 {
@@ -76,14 +75,13 @@ void AngularVelocity(void)
     //= an increase of "1" =.00875 degrees per second
     float sensitivity = 0.00875f;
 
-    angularVelocity[0] = State[3] * sensitivity;
-    angularVelocity[1] = State[4] * sensitivity;
-    angularVelocity[2] = State[5] * sensitivity;
+    angularVelocity[0] = State[3]* sensitivity;
+    angularVelocity[1] = State[4]* sensitivity;
+    angularVelocity[2] = State[5]* sensitivity;
 
    // Display angular velocity
-    printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
-    printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
-
-    printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
+  //  printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
+  // printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
+   //printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
 }
 

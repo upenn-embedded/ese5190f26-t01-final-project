@@ -139,12 +139,25 @@ Be able to successfully actuate motors both in a manual control and IMU control 
 
 ## Sprint Review #1
 
+![alt text](Sprint_1.png)
 
 ### Last week's progress
+We completed the following tasks
+-Connected the IMU to the ATmega328PB using PC4 (SDA) and PC5 (SCL)
+-Initialized the IMU and established communication with the MCU
+-Created a state vector to store the six accelerometer and gyroscope measurements
+-Implemented functions to read imu (void_readIMU), to calculate pitch and roll (void_Orientation) and convert gyroscope measurements into angular velocity (void_AngularVelocity)
 
 
 ### Current state of project
+We completed the following requirements
 
+| SRS-03  | Angular velocity shall be calculated by reading the LSM6D50 outputs through I2C communication every 20 milliseconds.   
+
+
+                                                           |
+| HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.
+  ![alt text](Sprint_1.png)
 
 ### Next week's plan
 

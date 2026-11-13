@@ -17,26 +17,25 @@
 #include "imu/onboard_imu.h"
 
 
-
 int main(void)
 {
     // Initialize UART
     uart_init();
 
     
-    // Initialize IMU
-    initialized_IMU();
+ printf("Before IMU init\r\n");
 
+initialized_IMU();
 
+printf("After IMU init\r\n");
+
+DDRB |= (1 << PB1);
     while (1)
     {
+       PORTB ^= (1 << PB1);
         readIMU();
-
         Orientation();
-        // Wait 1 second for testing
-       
        AngularVelocity();
-        _delay_ms(20);
     }
 
     return 0;
