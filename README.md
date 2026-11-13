@@ -139,8 +139,6 @@ Be able to successfully actuate motors both in a manual control and IMU control 
 
 ## Sprint Review #1
 
-![alt text](Sprint_1.png)
-
 ### Last week's progress
 We completed the following tasks
 -Connected the IMU to the ATmega328PB using PC4 (SDA) and PC5 (SCL)
@@ -152,15 +150,17 @@ We completed the following tasks
 ### Current state of project
 We completed the following requirements
 
-| SRS-03  | Angular velocity shall be calculated by reading the LSM6D50 outputs through I2C communication every 20 milliseconds.   
+**SRS-03:** Angular velocity shall be calculated by reading the LSM6D50 outputs through I2C communication every 20 milliseconds.   
 
+![Scope Screenshot](sprint_images/sprint_1_srs-03.jpg)
 
-                                                           |
-| HRS-02  | The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.
-  ![alt text](Sprint_1.png)
+**HRS-02:** The system will include an LSM6D50 using I2C to communicate with the MCU to estimate the orientation of the rocket's body.
+
+![Terminal Output](sprint_images/Sprint_1.png)
 
 ### Next week's plan
 
+In the following week (11/16 - 11/20) we want write the motor drivers and have the motors respond to the IMU information which we have sucessfully aquired and processed this week. We would like the motors to respond, even if not up to spec quite yet, to the changes in IMU orientation. Furthermore, moving towards HRS-06, the internal alignment components 3D printed parts will be manufactured although the whole assembly will not get mounted to the fiberglass housing yet. Additionally, moving towards HRSZ-05, we will configure the MCU to read a voltage from a linear resitive slider.
 
 ## Sprint Review #2
 

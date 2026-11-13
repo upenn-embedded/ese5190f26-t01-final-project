@@ -35,7 +35,7 @@ DDRB |= (1 << PB1);
        PORTB ^= (1 << PB1);
         readIMU();
         Orientation();
-       AngularVelocity();
+        AngularVelocity();
     }
 
     return 0;
