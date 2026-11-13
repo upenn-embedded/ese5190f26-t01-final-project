@@ -1,0 +1,73 @@
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <stdio.h>
+#include <util/delay.h>
+#include "imu/imu.h"
+#include "imu/uart.h"
+#include "imu/i2c.h"
+#include "imu/onboard_imu.h"
+#include <math.h>
+
+// set predetermined values
+#define MIDDLE 3200
+#define FAR_RIGHT 4800
+#define FAR_LEFT 1600
+
+// need to scale the degrees the motor is moving into counts to set OCR1A and OCR1B
+// find by looking at where the motor is angled at a certain OCR1A value 1600/45 = 35.6
+#define DEGREES_TO_COUNTS 35.6f
+
+// motor is activated by a 50hz square wave
+// it then sets it's position via the duty cycle
+// because of this, it makes sense to use non-inverting fast PWM
+// where we can control the top value and use OCR1A to then manipulate the duty cycle
+void pwm_init(void){
+    
+    // Timer 1 OCR1A and OCR1B outputs are PB1 and PB2
+    PORTB &= ~(1<<PB1);
+    PORTB &= ~(1<<PB2);
+    DDRB |= (1<<PB1);
+    DDRB |= (1<<PB2);
+    
+    // period is TOP + 1
+    ICR1 = 39999;
+    // set OCR1A and OCR1B to middle
+    OCR1A = MIDDLE;
+    OCR1B = MIDDLE;
+    
+    // mode 14: Fast PWM where top is ICR1. Our period is 50hz = 20ms or TOP + 1,
+    // so 0.02*16000000 = 320000 <- our top value with no prescaler
+    // top at most can be 65535, so need to prescale by something to get ticks below that
+    // if we do 8, 320000/8 -> 40000 which is under 65535 and will maximize our resolution
+    TCCR1A = (1 << WGM11) | (1<<COM1A1) | (1 << COM1B1);
+    TCCR1B = (1 << WGM12) | (1 << WGM13) | (1 << CS11);
+    
+    TIMSK1 = 0;
+    
+}
+
+// OCR1A will act as our pitch angle and OCR1B as our roll angle
+void imu_pwm(void){
+
+    // pull orientation values
+    Orientation();
+    
+    // set pitch and roll to be the orientation difference from the middle multiplied by our degrees to counts scaler
+    float pitch = MIDDLE - orientation[0] * DEGREES_TO_COUNTS;
+    float roll = MIDDLE - orientation[1] * DEGREES_TO_COUNTS;
+    
+    // clamp pitch and roll to the 45 degree max values
+    if (pitch > FAR_RIGHT)
+        pitch = FAR_RIGHT;
+    if (pitch < FAR_LEFT)
+        pitch = FAR_LEFT;
+    if (roll > FAR_RIGHT)
+        roll = FAR_RIGHT;
+    if (roll < FAR_LEFT)
+        roll = FAR_LEFT;
+    
+    // update OCR1A and OCR1B
+    OCR1A = pitch;
+    OCR1B = roll;
+}

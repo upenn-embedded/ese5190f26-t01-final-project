@@ -62,7 +62,7 @@ void Orientation(void)
     // Calculate pitch
     orientation[0] = atan2f(-ax, sqrtf(ay*ay + az*az))* 180.0f / 3.14159f;
 
-  //Calculate roll
+    // Calculate roll
     orientation[1] = atan2f(ay,az)* 180.0f / 3.14159f;
 
 

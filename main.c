@@ -15,27 +15,40 @@
 #include "imu/imu.h"
 #include "imu/uart.h"
 #include "imu/onboard_imu.h"
+#include "motor/motor_driver.h"
 
+void imu_loop(void){
+    
+    readIMU();
+    Orientation();
+    AngularVelocity();
+}
 
 int main(void)
 {
+    pwm_init();
     // Initialize UART
     uart_init();
 
     
- printf("Before IMU init\r\n");
+    printf("Before IMU init\r\n");
 
-initialized_IMU();
+    initialized_IMU();
 
-printf("After IMU init\r\n");
+    printf("After IMU init\r\n");
 
-DDRB |= (1 << PB1);
     while (1)
     {
-       PORTB ^= (1 << PB1);
-        readIMU();
-        Orientation();
-        AngularVelocity();
+        OCR1A = 3200;
+        _delay_ms(1000);
+        OCR1A = 2400;
+        _delay_ms(1000);
+        OCR1A = 3200;
+        _delay_ms(1000);
+        OCR1A = 4000;
+        _delay_ms(1000);
+ 
+        imu_loop();
     }
 
     return 0;
