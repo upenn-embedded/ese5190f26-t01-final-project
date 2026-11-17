@@ -23,8 +23,6 @@ typedef struct
     int16_t gyro_y;
     int16_t gyro_z;
 
-    int16_t temperature;
-
 } IMU_Data_t;
 
 int IMU_init(uint8_t addr);
