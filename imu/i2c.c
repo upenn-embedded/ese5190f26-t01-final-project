@@ -19,7 +19,10 @@ i2c_status_t i2c_start(uint8_t address, uint8_t read){
 
     while (!(TWCR0 & (1<<TWINT))); // wait for TWINT flag set, indicates start condition has been sent
 
-
+    if ((TWSR0 & 0xF8) != 0x08)
+        return I2C_ERROR_START;
+    else
+        TWDR0 = (address << 1) | read;
 }
 
 void i2c_stop(){
@@ -33,12 +36,12 @@ i2c_status_t i2c_write(uint8_t data){
 
 }
 
-void i2c_read_ack(){
+uint8_t i2c_read_ack(){
 
 
 }
 
-void i2c_read_nack(){
+uint8_t i2c_read_nack(){
 
 
 }
