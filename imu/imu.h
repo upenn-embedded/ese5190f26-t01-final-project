@@ -30,14 +30,6 @@ typedef struct
 int IMU_init(uint8_t addr);
 
 /*
- * Reads temperature, gyro, and accelerometer data
- * into the supplied IMU_Data_t structure.
- *
- * Returns 0 on success.
- */
-int IMU_getAll(IMU_Data_t *imu);
-
-/*
  * Reads temperature, gyroscope, and accelerometer data
  * from the IMU and stores the raw sensor values in the
  * supplied IMU_Data_t structure.
@@ -105,16 +97,6 @@ int16_t IMU_getGyroY(void);
  *   Signed 16-bit raw gyroscope Z-axis measurement.
  */
 int16_t IMU_getGyroZ(void);
-
-
-/*
- * Reads the raw temperature sensor value.
- *
- * Returns:
- *   Signed 16-bit raw temperature measurement.
- */
-int16_t IMU_getTemp(void);
-
 
 /*
  * Checks whether new accelerometer or gyroscope data

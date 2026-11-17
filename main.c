@@ -1,9 +1,11 @@
 /* 
  * File:   main.c
- * Author: Graham
+ * Author: Graham, Caitlin, Zeno
  *
  * Created on November 10, 2026, 11:15 PM
  */
+
+// Current pins in use: PB1 & PB2 (motor),  PC4 & PC5 (IMU)
 
 #define F_CPU 16000000UL
 #include <stdio.h>
