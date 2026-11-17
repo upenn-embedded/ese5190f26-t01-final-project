@@ -34,6 +34,7 @@ i2c_status_t i2c_start(uint8_t address, uint8_t read){
 
 }
 
+// stop need to send stop condition and release the bus
 void i2c_stop(void){
 
     TWCR0 = (1<<TWINT) | (1<<TWEN) | (1<<TWSTO); // pulled from data sheet, sends stop condition
@@ -41,22 +42,29 @@ void i2c_stop(void){
 }
 
 
+// write needs to send data and then check for ACK/NACK
 i2c_status_t i2c_write(uint8_t data){
 
 
     TWDR0 = data; // load data into data register
     TWCR0 = (1<<TWINT) | (1<<TWEN); // clear TWINT to start transmission of address
+    while (!(TWCR0 & (1<<TWINT))); // again wait for TWINT flag, while this isn't true, indicates address has been sent and ACK/NACK received
 
-    
+    if ((TWSR0 & 0xF8) == 0x28) // check for ACK from peripheral
+        return I2C_OK;
+    else if ((TWSR0 & 0xF8) == 0x30) // check for NACK from peripheral
+        return I2C_ERROR_DATA_NACK;
+    else
+        return I2C_ERROR_ARBITRATION; // if anything unexpected, error out
 
 }
 
-uint8_t i2c_read_ack(){
+uint8_t i2c_read_ack(void){
 
 
 }
 
-uint8_t i2c_read_nack(){
+uint8_t i2c_read_nack(void){
 
 
 }
