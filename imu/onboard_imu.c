@@ -6,8 +6,8 @@
 #include <stdio.h>
 #include <util/delay.h>
 #include "imu.h"
-#include "uart.h"
-#include "i2c.h"
+#include "drivers/uart.h"
+#include "drivers/i2c.h"
 #include <math.h>
 
 #define IMU_ADDR 0x6B

@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <util/delay.h>
 #include "imu/imu.h"
-#include "imu/uart.h"
-#include "imu/i2c.h"
+#include "drivers/uart.h"
+#include "drivers/i2c.h"
 #include "imu/onboard_imu.h"
 #include <math.h>
 
