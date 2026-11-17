@@ -28,7 +28,7 @@ https://github.com/upenn-embedded/ese5190f26-t01-final-project
 
 ### 1. Abstract
 
-Our project is a rocket stabilization system that uses an IMU to detect changes in the rocket’s position and orientation. The rocket will consist of a nose cone, a cylindrical body and four fins, each controlled by individual servo motors. When the rocket is tilted, the IMU will measure the acceleration and angular velocity and the ATMega will use these measurements to adjust the fins. A photoresistor will enable or disable the fin movement based on surrounding light. The system will communicate with a laptop through Bluetooth to display IMU measurements, photoresistor readings and the desired fin positions.
+Our project is a rocket stabilization system that uses an IMU to detect changes in the rocket’s position and orientation. The rocket will consist of a nose cone, a cylindrical body and four fins, each controlled by individual servo motors. When the rocket is tilted, the IMU will measure the acceleration and angular velocity and the ATMega will use these measurements to adjust the fins. A button will change the mode of operation of the fins. The system will communicate with a laptop through Bluetooth to display IMU measurements, and the desired fin positions.
 
 ### 2. Motivation
 
@@ -198,18 +198,9 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 #### 3.1 Software Requirements Specification (SRS) Results
 
 
-| ID     | Description                                                                                               | Validation Outcome                                                                          |
-| ------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds. | Confirmed, logged output from the MCU is saved to "validation" folder in GitHub repository. |
-
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
-
-| ID     | Description                                                                                                                        | Validation Outcome                                                                                                      |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. | Confirmed, sensed obstacles up to 15cm. Video in "validation" folder, shows tape measure and logged output to terminal. |
-|        |                                                                                                                                    |                                                                                                                         |
 
 
 ### 4. Conclusion
