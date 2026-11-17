@@ -1,8 +1,7 @@
 #define F_CPU 16000000UL
-#define SCL_CLOCK 1000000L
+#define SCL_CLOCK 100000L
 #include <avr/io.h>
 #include <stdint.h>
-#include <math.h>
 #include "i2c.h"
 
 void i2c_init(uint32_t cpu_freq, uint32_t scl_freq){
@@ -13,26 +12,42 @@ void i2c_init(uint32_t cpu_freq, uint32_t scl_freq){
 
 }
 
+// start needs to claim the bus, send the address, and check for ACK/NACK
 i2c_status_t i2c_start(uint8_t address, uint8_t read){
 
-    TWCR0 = (1<<TWINT)| (1<<TWSTA) | (1<<TWEN); // send start condition
+    TWCR0 = (1<<TWINT) | (1<<TWSTA) | (1<<TWEN); // pulled from data sheet, sends start condition
 
     while (!(TWCR0 & (1<<TWINT))); // wait for TWINT flag set, indicates start condition has been sent
 
-    if ((TWSR0 & 0xF8) != 0x08)
+    if ((TWSR0 & 0xF8) != 0x08 && (TWSR0 & 0xF8) != 0x10)
         return I2C_ERROR_START;
+    
+    TWDR0 = (address << 1) | read; // load address and read bit into data register
+    TWCR0 = (1<<TWINT) | (1<<TWEN); // clear TWINT to start transmission of address
+    while (!(TWCR0 & (1<<TWINT))); // again wait for TWINT flag, while this isn't true, indicates address has been sent and ACK/NACK received
+    if ((TWSR0 & 0xF8) == 0x18 || (TWSR0 & 0xF8) == 0x40) // check for ACK from peripheral
+        return I2C_OK;
+    else if ((TWSR0 & 0xF8) == 0x20 || (TWSR0 & 0xF8) == 0x48) // check for NACK from peripheral
+        return I2C_ERROR_ADDR_NACK;
     else
-        TWDR0 = (address << 1) | read;
+        return I2C_ERROR_ARBITRATION; // if anything unexpected, error out
+
 }
 
-void i2c_stop(){
+void i2c_stop(void){
 
-
+    TWCR0 = (1<<TWINT) | (1<<TWEN) | (1<<TWSTO); // pulled from data sheet, sends stop condition
+    while (!(TWCR0 & (1<<TWST0)));
 }
 
 
 i2c_status_t i2c_write(uint8_t data){
 
+
+    TWDR0 = data; // load data into data register
+    TWCR0 = (1<<TWINT) | (1<<TWEN); // clear TWINT to start transmission of address
+
+    
 
 }
 
