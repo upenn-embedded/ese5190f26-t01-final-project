@@ -1,3 +1,9 @@
+#define F_CPU 16000000UL
+#include <stdint.h>
+#include <avr/io.h>
+#include <math.h>
+#include "imu.h"
+
 int IMU_init(uint8_t addr){
 
 
@@ -8,42 +14,42 @@ void readIMU(){
 
 }
 
-void IMU_getAll(){
+int IMU_getAll(IMU_Data_t *imu){
 
 
 }
 
-void IMU_getAccX(){
+int16_t IMU_getAccX(void){
 
 
 }
 
-void IMU_getAccY(){
+int16_t IMU_getAccY(void){
 
 
 }
 
-void IMU_getAccZ(){
+int16_t IMU_getAccZ(void){
 
 
 }
 
-void IMU_getGyroX(){
+int16_t IMU_getGyroX(void){
 
 
 }
 
-void IMU_getGyroY(){
+int16_t IMU_getGyroY(void){
 
 
 }
 
-void IMU_getGyroZ(){
+int16_t IMU_getGyroZ(void){
 
 
 }
 
-void IMU_checkNewData(){
+int IMU_checkNewData(void){
 
 
 }
