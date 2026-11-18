@@ -45,7 +45,7 @@ uint16_t ADC_read(void) {
  * Requires: ADC_init() has been called.
  * Returns:  fin angle in degrees, -45 to +45 (int8_t).
  */
- 
+
 #define ADC_MAX          1023
 #define SLIDER_CENTER    512
 #define SLIDER_DEADBAND  40     // +/- counts around center that read as 0 deg
