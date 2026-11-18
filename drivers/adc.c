@@ -30,7 +30,41 @@ uint16_t ADC_read(void) {
     return ADC;
 }
 
-/* readSlider()
-Reads the value from ADC_read and outputs a degree value from -45 degrees to +45 degrees.
-A zone in the middle of the slider should be the fins fully vertical. Far left yields -45 degrees and far right yields +45 degrees.
-*/
+/*
+ * readSlider()
+ * Reads the slider position on ADC0 and converts it to a fin angle.
+ *
+ * The 10-bit ADC reading (0-1023) is mapped to degrees as follows:
+ *   0    .. 471   ->  -45 .. 0   (linear, far left = -45)
+ *   472  .. 552   ->   0         (dead zone, fins vertical)
+ *   553  .. 1023  ->   0 .. +45  (linear, far right = +45)
+ *
+ * The dead zone is SLIDER_CENTER +/- SLIDER_DEADBAND. Both ramps start
+ * at 0 at the dead-zone edges, so the output doesn't jump there.
+ *
+ * Requires: ADC_init() has been called.
+ * Returns:  fin angle in degrees, -45 to +45 (int8_t).
+ */
+ 
+#define ADC_MAX          1023
+#define SLIDER_CENTER    512
+#define SLIDER_DEADBAND  40     // +/- counts around center that read as 0 deg
+#define SLIDER_MAX_DEG   45
+
+int8_t readSlider(void) {
+    int16_t raw = (int16_t)ADC_read();
+    int16_t lo  = SLIDER_CENTER - SLIDER_DEADBAND;  // left edge of dead zone
+    int16_t hi  = SLIDER_CENTER + SLIDER_DEADBAND;  // right edge of dead zone
+
+    if (raw >= lo && raw <= hi) {
+        return 0;  // fins vertical
+    }
+
+    if (raw < lo) {
+        // 0 .. lo  ->  -45 .. 0
+        return (int8_t)(-((int32_t)(lo - raw) * SLIDER_MAX_DEG / lo));
+    }
+
+    // hi .. 1023  ->  0 .. +45
+    return (int8_t)((int32_t)(raw - hi) * SLIDER_MAX_DEG / (ADC_MAX - hi));
+}

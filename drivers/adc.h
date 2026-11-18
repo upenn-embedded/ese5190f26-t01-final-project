@@ -15,4 +15,8 @@ void ADC_init(void);
 // Run one blocking conversion on ADC0 and return the result (0-1023).
 uint16_t ADC_read(void);
 
+// Read the slider and map it to a fin angle in degrees (-45 .. +45).
+// A dead zone around the slider's center returns 0 (fins vertical).
+int8_t readSlider(void);
+
 #endif
