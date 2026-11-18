@@ -71,3 +71,9 @@ void imu_pwm(void){
     OCR1A = pitch;
     OCR1B = roll;
 }
+
+/* Function that takes in a float value between -45 and +45 and an assignent of which fin pair to control
+and commands the selected fins to that position.
+This will work directly in conjunction with the function in adc.c which reads the position of the slider and outputs
+a -45 to +45 value based on the position of the slider.
+*/

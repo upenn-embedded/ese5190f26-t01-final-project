@@ -29,3 +29,8 @@ uint16_t ADC_read(void) {
     while (ADCSRA & (1 << ADSC));
     return ADC;
 }
+
+/* readSlider()
+Reads the value from ADC_read and outputs a degree value from -45 degrees to +45 degrees.
+A zone in the middle of the slider should be the fins fully vertical. Far left yields -45 degrees and far right yields +45 degrees.
+*/
