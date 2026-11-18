@@ -45,6 +45,7 @@ int IMU_getAll(IMU_Data_t *imu){
 
 }
 
+// helper functions but we don't actually need these for our IMU
 int16_t IMU_getAccX(void){
 
     // same structure as checking if we're reading the correct register from IMU_init. Need to set a variable to hold the low and high bytes 

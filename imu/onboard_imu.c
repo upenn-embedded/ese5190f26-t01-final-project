@@ -39,17 +39,20 @@ int initialized_IMU(void)
 }
 
 void readIMU(void)
+// can pull all imu data in one burst
 {   
     IMU_Data_t imu;
     IMU_getAll(&imu);
-    
-    State[0] = IMU_getAccX();
-    State[1] = IMU_getAccY();
-    State[2] = IMU_getAccZ();
 
-    State[3] = IMU_getGyroX();
-    State[4] = IMU_getGyroY();
-    State[5] = IMU_getGyroZ();
+    // store accelerometer data
+    State[0] = imu.acc_x;
+    State[1] = imu.acc_y;
+    State[2] = imu.acc_z;
+
+    // store gyroscope data
+    State[3] = imu.gyro_x;
+    State[4] = imu.gyro_y;
+    State[5] = imu.gyro_z;
 
    // printf("ACC  X: %d Y: %d Z: %d\r\n", State[0],State[1],State[2]);
    // printf("GYRO X: %d Y: %d Z: %d\r\n", State[3],State[4],State[5]);
