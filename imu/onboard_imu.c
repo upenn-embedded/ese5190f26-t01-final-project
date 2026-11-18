@@ -39,7 +39,10 @@ int initialized_IMU(void)
 }
 
 void readIMU(void)
-{
+{   
+    IMU_Data_t imu;
+    IMU_getAll(&imu);
+    
     State[0] = IMU_getAccX();
     State[1] = IMU_getAccY();
     State[2] = IMU_getAccZ();

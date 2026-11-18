@@ -96,14 +96,4 @@ int16_t IMU_getGyroY(void);
  */
 int16_t IMU_getGyroZ(void);
 
-/*
- * Checks whether new accelerometer or gyroscope data
- * is available from the IMU.
- *
- * Returns:
- *   Non-zero if new sensor data is available.
- *   0 if no new data is available.
- */
-int IMU_checkNewData(void);
-
 #endif /* IMU_H */
