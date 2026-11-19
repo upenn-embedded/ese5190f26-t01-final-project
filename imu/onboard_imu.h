@@ -8,5 +8,6 @@ int initialized_IMU();
 void readIMU(void);
 void Orientation(void);
 void AngularVelocity(void);
+void sendIMUdata(void);
 
 #endif

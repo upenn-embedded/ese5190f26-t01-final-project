@@ -9,6 +9,7 @@
 #include "drivers/uart.h"
 #include "drivers/i2c.h"
 #include <math.h>
+#include "drivers/usart1.h"
 
 #define IMU_ADDR 0x6B
 //store the 6 measurements
@@ -91,3 +92,14 @@ void AngularVelocity(void)
    //printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
 }
 
+void sendIMUdata(void)
+
+{char message[50];
+
+    int pitch =(int)orientation[0];
+    int roll =(int)orientation[1];
+
+sprintf(message, "Pitch:%d Roll:%d\r\n", pitch, roll);
+
+    usart1_sendString(message);
+}
