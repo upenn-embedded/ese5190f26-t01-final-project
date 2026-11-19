@@ -7,6 +7,7 @@
 #include "drivers/uart.h"
 #include "drivers/i2c.h"
 #include "imu/onboard_imu.h"
+#include "motor/motor_driver.h"
 #include <math.h>
 
 // set predetermined values
@@ -77,3 +78,26 @@ and commands the selected fins to that position.
 This will work directly in conjunction with the function in adc.c which reads the position of the slider and outputs
 a -45 to +45 value based on the position of the slider.
 */
+void set_fin_angle(float angle, fin_pair_t pair){
+
+    // clamp the requested angle to the +/- 45 degree range
+    if (angle > 45.0f)
+        angle = 45.0f;
+    if (angle < -45.0f)
+        angle = -45.0f;
+
+    // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
+    uint16_t counts = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
+
+    // safety clamp to the physical servo limits
+    if (counts > FAR_RIGHT)
+        counts = FAR_RIGHT;
+    if (counts < FAR_LEFT)
+        counts = FAR_LEFT;
+
+    // OCR1A drives the pitch fins, OCR1B drives the roll fins
+    if (pair == FIN_PITCH)
+        OCR1A = counts;
+    else if (pair == FIN_ROLL)
+        OCR1B = counts;
+}
