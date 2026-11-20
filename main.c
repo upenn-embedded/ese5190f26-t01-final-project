@@ -43,8 +43,8 @@ void slider_loop(void){
 
     while(1){
         ADC_read();
-        int8_t readSlider();
-        set_fin_angle();
+        int8_t slider = readSlider();
+        set_fin_angle(slider, 0);
     }
 }
 

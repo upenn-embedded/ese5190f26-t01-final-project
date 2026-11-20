@@ -88,6 +88,7 @@ void set_fin_angle(float angle, fin_pair_t pair){
 
     // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
     uint16_t counts = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
+    printf("ADC value: %lu", counts);
 
     // safety clamp to the physical servo limits
     if (counts > FAR_RIGHT)
