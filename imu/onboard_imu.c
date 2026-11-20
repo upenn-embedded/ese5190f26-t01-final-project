@@ -10,7 +10,6 @@
 #include "drivers/i2c.h"
 #include <math.h>
 #include "drivers/usart1.h"
-
 #define IMU_ADDR 0x6B
 //store the 6 measurements
 int16_t State[6];
@@ -73,8 +72,8 @@ void Orientation(void)
     orientation[1] = atan2f(ay,az)* 180.0f / 3.14159f;
 
 
-   // printf("Pitch: %d degrees\r\n", (int)orientation[0]);
-   // printf("Roll: %d degrees\r\n", (int)orientation[1]);
+    printf("Pitch: %d degrees\r\n", (int)orientation[0]);
+    printf("Roll: %d degrees\r\n", (int)orientation[1]);
 }
 void AngularVelocity(void)
 {
@@ -87,9 +86,9 @@ void AngularVelocity(void)
     angularVelocity[2] = State[5]* sensitivity;
 
    // Display angular velocity
-  //  printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
-  // printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
-   //printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
+    printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
+   printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
+   printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
 }
 
 void sendIMUdata(void)

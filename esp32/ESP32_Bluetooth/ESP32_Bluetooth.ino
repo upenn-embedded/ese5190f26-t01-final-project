@@ -1,6 +1,6 @@
 #include <Arduino.h>
 // this code recieves "testing" from ATmega through Uart, and prints it to 
-// Arduino serial monitor. It also sends it over bluetooth
+// Arduino serial monitor. 
 HardwareSerial RocketUART(1);
 
 void setup() {
