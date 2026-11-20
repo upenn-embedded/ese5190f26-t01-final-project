@@ -37,6 +37,17 @@ void imu_loop(void){
     AngularVelocity();
 }
 
+void slider_loop(void){
+
+    ADC_init();
+
+    while(1){
+        ADC_read();
+        int8_t readSlider();
+        set_fin_angle();
+    }
+}
+
 int main(void)
 {
     pwm_init();
