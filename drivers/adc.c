@@ -7,19 +7,42 @@
 #include <stdint.h>
 #include "adc.h"
 
-void ADC_init(void) {
-    DDRC &= ~(1 << PC0);  // PC0 as input
-    PORTC &= ~(1 << PC0); // Disable pull-up on PC0
-    ADMUX = (1 << REFS0); // AVCC as voltage reference, ADC0 selected
+void ADC_init() {
+    // Setup for ADC (10bit = 0-1023)
+    // Clear power reduction bit for ADC
+    PRR0 &= ~(1 << PRADC);
 
-    // Enable ADC, prescaler = 128
-    ADCSRA = (1 << ADEN)  |
-             (1 << ADPS2) |
-             (1 << ADPS1) |
-             (1 << ADPS0);
+    // Select Vref = AVcc
+    ADMUX |= (1 << REFS0);
+    ADMUX &= ~(1 << REFS1);
 
-    // Disable digital input buffer on ADC0
+    // Set the ADC clock div by 128
+    // 16M/128=125kHz
+    ADCSRA |= (1 << ADPS0);
+    ADCSRA |= (1 << ADPS1);
+    ADCSRA |= (1 << ADPS2);
+
+    // Select Channel ADC0 (pin C0)
+    ADMUX &= ~(1 << MUX0);
+    ADMUX &= ~(1 << MUX1);
+    ADMUX &= ~(1 << MUX2);
+    ADMUX &= ~(1 << MUX3);
+
+    ADCSRA |= (1 << ADATE); // Autotriggering of ADC
+
+    // Free running mode ADTS[2:0] = 000
+    ADCSRB &= ~(1 << ADTS0);
+    ADCSRB &= ~(1 << ADTS1);
+    ADCSRB &= ~(1 << ADTS2);
+
+    // Disable digital input buffer on ADC pin
     DIDR0 |= (1 << ADC0D);
+
+    // Enable ADC
+    ADCSRA |= (1 << ADEN);
+
+    // Start conversion
+    ADCSRA |= (1 << ADSC);
 }
 
 uint16_t ADC_read(void) {
