@@ -30,33 +30,32 @@
 #include "motor/motor_driver.h"
 
 
+void imu_loop(void){
+    
+    readIMU();
+    Orientation();
+    AngularVelocity();
+}
+
 int main(void)
 {
+    pwm_init();
     // Initialize UART
     uart_init();
-  usart1_init();
+    usart1_init();
     
- printf("Before IMU init\r\n");
+    printf("Before IMU init\r\n");
 
    // uncomment this when imu is connected
-     initialized_IMU();
+    initialized_IMU();
 
-printf("After IMU init\r\n");
+    printf("After IMU init\r\n");
 
-DDRB |= (1 << PB1);
     while (1)
     {
-         DDRB |= (1 << PB1);
-        readIMU();
-
-        Orientation();
-        // Wait 1 second for testing
-
-       AngularVelocity();
         
-         usart1_sendString("IMU data test\r\n");
-         
-         {
+        usart1_sendString("IMU data test\r\n");
+
         OCR1A = 3200;
         _delay_ms(1000);
         OCR1A = 2400;
@@ -66,8 +65,8 @@ DDRB |= (1 << PB1);
         OCR1A = 4000;
         _delay_ms(1000);
  
-       // imu_loop();
-    }
+        imu_loop();
+        imu_pwm();
         //sendIMUdata();
     }
 
