@@ -55,15 +55,6 @@ int main(void)
     {
         
         usart1_sendString("IMU data test\r\n");
-
-        OCR1A = 3200;
-        _delay_ms(1000);
-        OCR1A = 2400;
-        _delay_ms(1000);
-        OCR1A = 3200;
-        _delay_ms(1000);
-        OCR1A = 4000;
-        _delay_ms(1000);
  
         imu_loop();
         imu_pwm();
