@@ -6,6 +6,8 @@
 #include <avr/io.h>
 #include <stdint.h>
 #include "adc.h"
+#include "drivers/uart.h"
+
 
 void ADC_init(void) {
     DDRC &= ~(1 << PC0);  // PC0 as input
@@ -52,10 +54,13 @@ uint16_t ADC_read(void) {
 #define SLIDER_MAX_DEG   45
 
 int8_t readSlider(void) {
-    int16_t raw = (int16_t)ADC_read();
+    int16_t raw = ADC_read();
     int16_t lo  = SLIDER_CENTER - SLIDER_DEADBAND;  // left edge of dead zone
     int16_t hi  = SLIDER_CENTER + SLIDER_DEADBAND;  // right edge of dead zone
-
+    printf("raw: %ld\n",raw);
+    printf("low: %ld\n",lo);
+    printf("high: %ld\n",hi);
+    
     if (raw >= lo && raw <= hi) {
         return 0;  // fins vertical
     }
@@ -67,4 +72,5 @@ int8_t readSlider(void) {
 
     // hi .. 1023  ->  0 .. +45
     return (int8_t)((int32_t)(raw - hi) * SLIDER_MAX_DEG / (ADC_MAX - hi));
+  
 }

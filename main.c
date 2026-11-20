@@ -42,9 +42,9 @@ void slider_loop(void){
     ADC_init();
 
     while(1){
-        ADC_read();
-        int8_t slider = readSlider();
-        set_fin_angle(slider, 0);
+      //  ADC_read();
+        
+     set_fin_angle(readSlider(), 0);
     }
 }
 
@@ -61,16 +61,17 @@ int main(void)
     initialized_IMU();
 
     printf("After IMU init\r\n");
-
-    while (1)
-    {
+    slider_loop();
+   // while (1)
+   // {
         
-        usart1_sendString("IMU data test\r\n");
+    //    usart1_sendString("IMU data test\r\n");
  
-        imu_loop();
-        imu_pwm();
+    ///    imu_loop();
+     //   imu_pwm();
+     //   slider_loop();
         //sendIMUdata();
-    }
+   // }
 
     return 0;
 }
