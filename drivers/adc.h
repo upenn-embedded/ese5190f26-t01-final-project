@@ -19,4 +19,8 @@ uint16_t ADC_read(void);
 // A dead zone around the slider's center returns 0 (fins vertical).
 int8_t readSlider(void);
 
+// Map a raw ADC reading (0-1023) to a fin angle in 2-degree steps,
+// one step per 20 ADC counts: 0-19 -> -45, ..., 900+ -> +45.
+int8_t discrete(uint16_t potentiometer);
+
 #endif

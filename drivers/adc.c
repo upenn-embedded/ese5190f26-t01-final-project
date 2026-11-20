@@ -52,13 +52,27 @@ uint16_t ADC_read(void) {
 #define SLIDER_DEADBAND  40     // +/- counts around center that read as 0 deg
 #define SLIDER_MAX_DEG   45
 
+#define COUNTS_PER_STEP  20
+#define DEG_PER_STEP     2
+
+int8_t discrete(uint16_t potentiometer){
+    int16_t step  = potentiometer / COUNTS_PER_STEP;
+    int16_t angle = step * DEG_PER_STEP - SLIDER_MAX_DEG;
+
+    // ADC values of 900+ would go past +45, so clamp
+    if (angle > SLIDER_MAX_DEG)
+        angle = SLIDER_MAX_DEG;
+
+    return (int8_t)angle;
+}
+
 int8_t readSlider(void) {
     int16_t raw = ADC_read();
     int16_t lo  = SLIDER_CENTER - SLIDER_DEADBAND;  // left edge of dead zone
     int16_t hi  = SLIDER_CENTER + SLIDER_DEADBAND;  // right edge of dead zone
-    printf("raw: %ld\n",raw);
-    printf("low: %ld\n",lo);
-    printf("high: %ld\n",hi);
+    printf("raw: %d\n",raw);
+    printf("low: %d\n",lo);
+    printf("high: %d\n",hi);
     
     if (raw >= lo && raw <= hi) {
         return 0;  // fins vertical
