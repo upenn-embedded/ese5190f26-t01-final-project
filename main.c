@@ -48,6 +48,21 @@ void slider_loop(void){
     }
 }
 
+// button press function from Lab 3
+void buttonPress(){
+    static uint8_t prev = 0;
+    // checks to see whether the button has been pressed
+    uint8_t now = (PIND & (1<<BUTTON)) != 0;
+    
+    // if button has been pressed
+    if (now && !prev){
+        // swap the button flag
+        buttonFlag = !buttonFlag;
+    }
+    // set prev to now
+    prev = now;
+}
+
 int main(void)
 {
     pwm_init();
