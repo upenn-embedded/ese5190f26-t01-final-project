@@ -33,6 +33,7 @@
 #include "motor/motor_driver.h"
 
 #define BUTTON PD4
+#define LED PD0
 int buttonFlag;  // 0 = IMU mode, 1 = slider mode
 
 void imu_loop(void){
@@ -74,6 +75,12 @@ void buttonPress(void){
     }
 }
 
+void LED_status(void){
+
+    DDRD |= (1<<LED);
+    PORTD |= (1<<LED);
+}
+
 int main(void)
 {
     pwm_init();
@@ -83,6 +90,7 @@ int main(void)
     ADC_init();
 
     DDRD &= ~(1<<BUTTON);  // button pin as input
+    DDRD |= (1<<LED); // led pin as output
     
     printf("Before IMU init\r\n");
 
@@ -98,12 +106,14 @@ int main(void)
             imu_pwm();
             imu_loop();
             sendIMUdata();
-            _delay_ms(100);
+            PORTD &= ~(1<<LED);
+            _delay_ms(20);
         }
         else {
             // slider mode: fins follow the slider
             slider_loop();
             // servos only update at 50 Hz (20 ms), so no need to spin faster
+            PORTD |= (1<<LED);
             _delay_ms(20);
         }
     }
