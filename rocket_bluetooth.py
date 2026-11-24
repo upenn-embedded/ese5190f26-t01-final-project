@@ -1,28 +1,27 @@
+
 import asyncio
-from bleak import BleakScanner, BleakClient
+from bleak import BleakClient
+
+ADDRESS = "68:EE:8F:73:66:F9"
+
+CHARACTERISTIC_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+
+def receive_data(sender, data):
+    print(data.decode("utf-8"))
+
 async def main():
-    print("Searching for ESP32...")
+    print("Connecting to Rocket IMU...")
 
-    device = await BleakScanner.find_device_by_name(
-        "BLE Server Example", timeout=15
-    )
+    async with BleakClient(ADDRESS) as client:
+        print("Connected!")
 
-    if device is None:
-        print("ESP32 not found!")
-        return
+        await client.start_notify(
+            CHARACTERISTIC_UUID, receive_data
+        )
 
-    print("ESP32 found!")
+        print("Receiving Bluetooth data...")
 
-    async with BleakClient(device) as client:
-        print("Bluetooth connected!")
-
-        print("Available Bluetooth services:")
-
-        for service in client.services:
-            print("Service:", service.uuid)
-
-            for characteristic in service.characteristics:
-                print("  Characteristic:", characteristic.uuid)
-                print("  Properties:", characteristic.properties)
+        while client.is_connected:
+            await asyncio.sleep(1)
 
 asyncio.run(main())

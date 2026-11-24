@@ -99,6 +99,6 @@ void sendIMUdata(void)
     int roll =(int)orientation[1];
 
 sprintf(message, "Pitch:%d Roll:%d\r\n", pitch, roll);
-
+printf("%s", message);
     usart1_sendString(message);
 }
