@@ -48,19 +48,28 @@ void slider_loop(void){
     set_fin_angle(sliderVal, FIN_ROLL);
 }
 
-// button press function from Lab 3
-void buttonPress(){
-    static uint8_t prev = 0;
-    // checks to see whether the button has been pressed
+#define DEBOUNCE_MS 20
+
+// button press function from Lab 3, with debouncing.
+// A mechanical button "bounces" for a few ms, producing several fake edges.
+// When the reading changes, wait DEBOUNCE_MS and confirm it's still changed
+// before accepting it, so one physical press = exactly one toggle.
+void buttonPress(void){
+    static uint8_t prev = 0;   // last *confirmed* (debounced) button state
     uint8_t now = (PIND & (1<<BUTTON)) != 0;
-    
-    // if button has been pressed
-    if (now && !prev){
-        // swap the button flag
-        buttonFlag = !buttonFlag;
+
+    if (now != prev){
+        _delay_ms(DEBOUNCE_MS);
+        now = (PIND & (1<<BUTTON)) != 0;
+
+        if (now != prev){
+            // only toggle on a confirmed press (rising edge), not on release
+            if (now){
+                buttonFlag = !buttonFlag;
+            }
+            prev = now;
+        }
     }
-    // set prev to now
-    prev = now;
 }
 
 int main(void)
@@ -92,6 +101,8 @@ int main(void)
         else {
             // slider mode: fins follow the slider
             slider_loop();
+            // servos only update at 50 Hz (20 ms), so no need to spin faster
+            _delay_ms(20);
         }
     }
 
