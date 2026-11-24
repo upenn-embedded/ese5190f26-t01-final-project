@@ -151,7 +151,7 @@ We completed the following tasks:
 - Wrote drivers for I2C, IMU, ADC, and motors
 - Verified that these drivers work and that the IMU can control all 4 motors at once
 - Connected a potentiometer to PINC0, verified that we can discretely control fins in manual mode
-- Verified communication between ATMEGA328PB, ESB32, and computer through serial port
+- Verified communication between ATMEGA328PB, ESP32, and computer through the serial port
 
 ### Current state of project
 
@@ -160,11 +160,15 @@ We completed the following requirements
 **SRS-04** In automatic mode, the software shall calculate the desired positions of the four fins based on the measured gyroscope and accelerometer data every 20 milliseconds.
 **SRS-05** In manual mode the software shall measure the voltages of the potentiometer using the ADC every 20 milliseconds. It shall then calculate the desired positions of the four canards based on these readings.
 
-**HRS-01:** The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° offcenter.
+**HRS-01:** The MCU will drive 4 electronic motors using PWM updating at 50Hz. They’ll be able to travel 45° off center.
+
+Below is an image showing the state of the project in it's deconstructed state.
+
+![Sprint 2 Progress](sprint_images/sprint2.jpg)
 
 ### Next week's plan
 
-In the following week (11/23-11/25) we want to 
+In the following week (11/23-11/25) we will work towards our MVP. This includes adding the additional mechanical pieces of system to prepare for mounting inside the rocket as well as establishing a reliable communication link to the rocket wirelessley to display the fin positions on our laptop (base station) screen. Furthermore, we can begin connecting our battery to supply auxiliary power to the servo motors though this is not a requirement until our final demo. Finally, we will add a button to toggle between IMU and slider modes on the rocket.
 
 ## MVP Demo
 

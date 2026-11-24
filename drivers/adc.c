@@ -59,7 +59,7 @@ int8_t discrete(uint16_t potentiometer){
     int16_t step  = potentiometer / COUNTS_PER_STEP;
     int16_t angle = step * DEG_PER_STEP - SLIDER_MAX_DEG;
 
-    // ADC values of 900+ would go past +45, so clamp
+    // clamp above 45 degrees
     if (angle > SLIDER_MAX_DEG)
         angle = SLIDER_MAX_DEG;
 
