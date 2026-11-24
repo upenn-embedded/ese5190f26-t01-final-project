@@ -12,6 +12,7 @@
   * PC4: IMU I2C SDA0
   * PC5: IMU I2C SCL0
   * PC0: ADC Input
+  * PD4: Button Input
   */
 
 
@@ -29,6 +30,8 @@
 #include "drivers/adc.h"
 #include "motor/motor_driver.h"
 
+#define BUTTON PD4
+int buttonFlag;
 
 void imu_loop(void){
     
@@ -50,6 +53,7 @@ void slider_loop(void){
 
 // button press function from Lab 3
 void buttonPress(){
+    DDRD &= ~(1<<BUTTON);
     static uint8_t prev = 0;
     // checks to see whether the button has been pressed
     uint8_t now = (PIND & (1<<BUTTON)) != 0;
@@ -76,7 +80,14 @@ int main(void)
     initialized_IMU();
 
     printf("After IMU init\r\n");
-    slider_loop();
+    while (1){
+        buttonPress();
+        if (buttonFlag == 0){
+            imu_loop();
+        }
+        else
+            slider_loop();
+    }
    // while (1)
    // {
         
