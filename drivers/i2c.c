@@ -1,5 +1,5 @@
 #define F_CPU 16000000UL
-#define SCL_CLOCK 100000L
+#define SCL_CLOCK 400000L
 #include <avr/io.h>
 #include <stdint.h>
 #include "i2c.h"
