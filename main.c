@@ -9,6 +9,7 @@
 /* CURRENT PINS IN USE
   * PB1: Half of Motors
   * PB2: Half of Motors
+  * PB3: Logic shifter input
   * PC4: IMU I2C SDA0
   * PC5: IMU I2C SCL0
   * PC0: ADC Input
