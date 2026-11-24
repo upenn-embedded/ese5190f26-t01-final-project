@@ -39,7 +39,7 @@ int buttonFlag;  // 0 = IMU mode, 1 = slider mode
 void imu_loop(void){
     
     readIMU();
-    Orientation();
+    //Orientation();
     AngularVelocity();
 }
 
