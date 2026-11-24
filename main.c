@@ -59,11 +59,11 @@ void slider_loop(void){
 // before accepting it, so one physical press = exactly one toggle.
 void buttonPress(void){
     static uint8_t prev = 0;   // last *confirmed* (debounced) button state
-    uint8_t now = (PIND & (1<<BUTTON)) != 0;
+    uint8_t now = (PIND & (1<<BUTTON)) == 0;
 
     if (now != prev){
         _delay_ms(DEBOUNCE_MS);
-        now = (PIND & (1<<BUTTON)) != 0;
+        now = (PIND & (1<<BUTTON)) == 0;
 
         if (now != prev){
             // only toggle on a confirmed press (rising edge), not on release
@@ -90,6 +90,7 @@ int main(void)
     ADC_init();
 
     DDRD &= ~(1<<BUTTON);  // button pin as input
+    PORTD &= ~(1<<BUTTON);
     DDRD |= (1<<LED); // led pin as output
     
     printf("Before IMU init\r\n");
