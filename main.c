@@ -13,6 +13,7 @@
   * PC5: IMU I2C SCL0
   * PC0: ADC Input
   * PD4: Button Input
+  * PD0: LED Output
   */
 
 
