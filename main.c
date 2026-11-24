@@ -31,7 +31,7 @@
 #include "motor/motor_driver.h"
 
 #define BUTTON PD4
-int buttonFlag;
+int buttonFlag;  // 0 = IMU mode, 1 = slider mode
 
 void imu_loop(void){
     
@@ -40,22 +40,16 @@ void imu_loop(void){
     AngularVelocity();
 }
 
+// one slider read per call so the main loop can keep polling the button
 void slider_loop(void){
+    int8_t sliderVal = readSlider();
 
-    ADC_init();
-
-    while(1){
-      //  ADC_read();
-        
-     set_fin_angle(readSlider(), 0);
-    }
-    // set prev to now
-    prev = now;
+    set_fin_angle(sliderVal, FIN_PITCH);
+    set_fin_angle(sliderVal, FIN_ROLL);
 }
 
 // button press function from Lab 3
 void buttonPress(){
-    DDRD &= ~(1<<BUTTON);
     static uint8_t prev = 0;
     // checks to see whether the button has been pressed
     uint8_t now = (PIND & (1<<BUTTON)) != 0;
@@ -75,6 +69,9 @@ int main(void)
     // Initialize UART
     uart_init();
     usart1_init();
+    ADC_init();
+
+    DDRD &= ~(1<<BUTTON);  // button pin as input
     
     printf("Before IMU init\r\n");
 
@@ -82,29 +79,20 @@ int main(void)
     initialized_IMU();
 
     printf("After IMU init\r\n");
+
     while (1){
         buttonPress();
         if (buttonFlag == 0){
+            // IMU mode: fins follow the IMU, data goes out over Bluetooth
+            imu_pwm();
             imu_loop();
+            sendIMUdata();
+            _delay_ms(100);
         }
-        else
+        else {
+            // slider mode: fins follow the slider
             slider_loop();
-    }
-   // while (1)
-   // {
-        
-     // usart1_sendString("IMU data test\r\n");
-        imu_pwm();
-         imu_loop();
-      
-     //   slider_loop();
-        printf("Before sending\r\n");
-
-    sendIMUdata();
-
-    printf("After sending\r\n");
-
-    _delay_ms(100);
+        }
     }
 
     return 0;
