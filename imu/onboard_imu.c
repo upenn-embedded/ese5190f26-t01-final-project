@@ -42,7 +42,9 @@ void readIMU(void)
 // can pull all imu data in one burst
 {   
     IMU_Data_t imu;
-    IMU_getAll(&imu);
+    int status = IMU_getAll(&imu); // check that imu data is not garbage
+    if (status != 0)
+        return; // if it is just return
 
     // store accelerometer data
     State[0] = imu.acc_x;

@@ -1,5 +1,6 @@
 #define F_CPU 16000000UL
-#define SCL_CLOCK 400000L
+#define SCL_CLOCK 100000L // I2C lines open drain, 400k too fast to read rising edges 
+                          // 100k means a full read takes about 2ms. this is within our 20ms spec
 #include <avr/io.h>
 #include <stdint.h>
 #include "i2c.h"
