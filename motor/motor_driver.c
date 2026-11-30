@@ -25,17 +25,29 @@
 // where we can control the top value and use OCR1A to then manipulate the duty cycle
 void pwm_init(void){
     
+    // need to send individual signals to each motor so that they mirror each other
+
     // Timer 1 OCR1A and OCR1B outputs are PB1 and PB2
     PORTB &= ~(1<<PB1);
     PORTB &= ~(1<<PB2);
     DDRB |= (1<<PB1);
     DDRB |= (1<<PB2);
+
+    // Timer 3 OCR3A and OCR3B outputs are PD0 and PD2
+    PORTD &= ~(1<<PD0);
+    PORTD &= ~(1<<PD2);
+    DDRD |= (1<<PD0);
+    DDRD |= (1<<PD2);
     
     // period is TOP + 1
     ICR1 = 39999;
+    ICR3 = 39999;
     // set OCR1A and OCR1B to middle
     OCR1A = MIDDLE;
     OCR1B = MIDDLE;
+    // set OCR3A and OCR3B to middle
+    OCR3A = MIDDLE;
+    OCR3B = MIDDLE;
     
     // mode 14: Fast PWM where top is ICR1. Our period is 50hz = 20ms or TOP + 1,
     // so 0.02*16000000 = 320000 <- our top value with no prescaler
@@ -43,6 +55,8 @@ void pwm_init(void){
     // if we do 8, 320000/8 -> 40000 which is under 65535 and will maximize our resolution
     TCCR1A = (1 << WGM11) | (1<<COM1A1) | (1 << COM1B1);
     TCCR1B = (1 << WGM12) | (1 << WGM13) | (1 << CS11);
+    TCCR3A = (1<<COM3A1) | (1 << COM3B1) | (1 << WGM31);
+    TCCR3B = (1 << WGM33) | (1 << WGM32) | (1<<CS31);
     
     TIMSK1 = 0;
     
@@ -70,7 +84,9 @@ void imu_pwm(void){
     
     // update OCR1A and OCR1B
     OCR1A = pitch;
-    OCR1B = roll;
+    OCR1B = -pitch;
+    OCR3A = roll;
+    OCR3B = -roll;
     
 }
 

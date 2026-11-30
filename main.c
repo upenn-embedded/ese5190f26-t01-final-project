@@ -33,7 +33,7 @@
 #include "motor/motor_driver.h"
 
 #define BUTTON PD4
-#define LED PD0
+#define LED PD5
 int buttonFlag;  // 0 = IMU mode, 1 = slider mode
 
 void imu_loop(void){
