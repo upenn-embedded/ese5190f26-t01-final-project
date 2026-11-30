@@ -62,7 +62,7 @@ void pwm_init(void){
     
 }
 
-// OCR1A will act as our pitch angle and OCR1B as our roll angle
+// OCR1A and OCR1B will act as our pitch angles and OCR3A and OCR3B as our roll angles
 void imu_pwm(void){
 
     // pull orientation values
@@ -71,22 +71,32 @@ void imu_pwm(void){
     // set pitch and roll to be the orientation difference from the middle multiplied by our degrees to counts scaler
     float pitch = MIDDLE - orientation[0] * DEGREES_TO_COUNTS;
     float roll = MIDDLE - orientation[1] * DEGREES_TO_COUNTS;
+    float pitch2 = MIDDLE + orientation[0] * DEGREES_TO_COUNTS;
+    float roll2 = MIDDLE + orientation[1] * DEGREES_TO_COUNTS;
     
     // clamp pitch and roll to the 45 degree max values
     if (pitch > FAR_RIGHT)
         pitch = FAR_RIGHT;
     if (pitch < FAR_LEFT)
         pitch = FAR_LEFT;
+    if (pitch2 > FAR_RIGHT)
+        pitch2 = FAR_RIGHT;
+    if (pitch2 < FAR_LEFT)
+        pitch2 = FAR_LEFT;
     if (roll > FAR_RIGHT)
         roll = FAR_RIGHT;
     if (roll < FAR_LEFT)
         roll = FAR_LEFT;
+    if (roll2 > FAR_RIGHT)
+        roll2 = FAR_RIGHT;
+    if (roll2 < FAR_LEFT)
+        roll2 = FAR_LEFT;
     
     // update OCR1A and OCR1B
     OCR1A = pitch;
-    OCR1B = -pitch;
+    OCR1B = pitch2;
     OCR3A = roll;
-    OCR3B = -roll;
+    OCR3B = roll2;
     
 }
 
