@@ -1,6 +1,6 @@
 /* 
  * File:   main.c
- * Author: Graham
+ * Author: everybody
  *
  * Created on November 10, 2026, 11:15 PM
  */
@@ -104,7 +104,9 @@ int main(void)
         buttonPress();
         if (buttonFlag == 0){
             // IMU mode: fins follow the IMU, data goes out over Bluetooth
+            //PORTD |= (1 << PD7);
             imu_pwm();
+            //PORTD &= ~(1 << PD7);
             imu_loop();
             sendIMUdata();
             PORTD &= ~(1<<LED);

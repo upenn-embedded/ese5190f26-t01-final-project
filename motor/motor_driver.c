@@ -71,6 +71,7 @@ void imu_pwm(void){
     // update OCR1A and OCR1B
     OCR1A = pitch;
     OCR1B = roll;
+    
 }
 
 /* Function that takes in a float value between -45 and +45 and an assignent of which fin pair to control

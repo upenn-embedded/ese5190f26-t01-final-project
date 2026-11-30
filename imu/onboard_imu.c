@@ -88,9 +88,9 @@ void AngularVelocity(void)
     angularVelocity[2] = State[5]* sensitivity;
 
     // Display angular velocity
-    // printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
-    // printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
-    // printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
+    printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
+     printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
+    printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
 }
 
 void sendIMUdata(void)
