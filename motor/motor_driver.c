@@ -35,7 +35,7 @@ void pwm_init(void){
 
     // Timer 3 OCR3A and OCR3B outputs are PD0 and PD2
     PORTD &= ~(1<<PD0);
-    PORTD &= ~(1<<PD2);
+    PORTD |= (1<<PD2);
     DDRD |= (1<<PD0);
     DDRD |= (1<<PD2);
     
