@@ -114,8 +114,12 @@ void set_fin_angle(float angle, fin_pair_t pair){
         counts = FAR_LEFT;
 
     // OCR1A drives the pitch fins, OCR1B drives the roll fins
-    if (pair == FIN_PITCH)
+    if (pair == FIN_PITCH){
         OCR1A = counts;
-    else if (pair == FIN_ROLL)
-        OCR1B = counts;
+        OCR1B= -counts;
+    }
+    else if (pair == FIN_ROLL){
+        OCR3A = counts;
+        OCR3B = -counts;
+    }
 }
