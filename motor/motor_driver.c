@@ -35,6 +35,13 @@ void pwm_init(void){
 
     // Timer 3 OCR3A and OCR3B outputs are PD0 and PD2
     PORTD &= ~(1<<PD0);
+
+    // a very fun fact about this line, unlike other output pins, PD2 is shared by OC3B (Timer3) and OC4B (Timer4), 
+    // combined through the Output Compare Modulator. On this pin, the PORTD2 bit selects the gate type:
+    //   PORTD2 = 0 -> PD2 = OC3B AND OC4B
+    //   PORTD2 = 1 -> PD2 = OC3B OR  OC4B
+    // because Timer4 is not running, initializing PORTD2 how we normally would: PORTD &= ~(1<<PD2); 
+    // will lead to there being no output on PD2. Orring it to 1 is what allows the port to go high even if Timer4 is off.
     PORTD |= (1<<PD2);
     DDRD |= (1<<PD0);
     DDRD |= (1<<PD2);
@@ -92,7 +99,7 @@ void imu_pwm(void){
     if (roll2 < FAR_LEFT)
         roll2 = FAR_LEFT;
     
-    // update OCR1A and OCR1B
+    // update OCR1A, OCR1B, OCR3A, and OCR3B
     OCR1A = pitch;
     OCR1B = pitch2;
     OCR3A = roll;
