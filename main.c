@@ -104,10 +104,11 @@ int main(void)
         buttonPress();
         if (buttonFlag == 0){
             // IMU mode: fins follow the IMU, data goes out over Bluetooth
-            //PORTD |= (1 << PD7);
+            
             imu_pwm();
-            //PORTD &= ~(1 << PD7);
+            PORTD |= (1 << PD7);
             imu_loop();
+            PORTD &= ~(1 << PD7);
             sendIMUdata();
             PORTD &= ~(1<<LED);
             _delay_ms(20);
