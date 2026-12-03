@@ -6,6 +6,7 @@
 #include "imu/imu.h"
 #include "drivers/uart.h"
 #include "drivers/i2c.h"
+#include "drivers/usart1.h"
 #include "imu/onboard_imu.h"
 #include "motor/motor_driver.h"
 #include <math.h>
@@ -142,3 +143,13 @@ void set_fin_angle(float angle, fin_pair_t pair){
     }
 }
 
+void sendADCdata(void){
+    char message[50];
+
+        uint16_t pitch = counts;
+        uint16_t roll = counts2;
+
+    sprintf(message, "Pitch:%d Roll:%d\r\n", pitch, roll);
+    printf("%s", message);
+    usart1_sendString(message);
+}

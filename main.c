@@ -118,6 +118,7 @@ int main(void)
             slider_loop();
             // servos only update at 50 Hz (20 ms), so no need to spin faster
             PORTD |= (1<<LED);
+            sendADCdata();
             _delay_ms(20);
         }
     }

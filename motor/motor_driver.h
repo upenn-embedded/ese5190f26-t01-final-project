@@ -9,6 +9,7 @@ typedef enum {
 
 void pwm_init();
 void imu_pwm();
+void sendADCdata();
 
 // Command the selected fin pair to an angle in degrees (-45 .. +45, clamped)
 void set_fin_angle(float angle, fin_pair_t pair);
