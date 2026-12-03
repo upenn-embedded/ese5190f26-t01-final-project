@@ -130,6 +130,8 @@ void set_fin_angle(float angle, fin_pair_t pair){
     uint16_t counts = adc_orientation[0];
     uint16_t counts2 = adc_orientation[1];
 
+    printf("Counts: %d Counts2: %d\r\n", counts, counts2);
+
     // safety clamp to the physical servo limits
     if (counts > FAR_RIGHT)
         counts = FAR_RIGHT;

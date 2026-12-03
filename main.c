@@ -47,8 +47,13 @@ void imu_loop(void){
 void slider_loop(void){
     int8_t sliderVal = readSlider();
 
+    printf("Slider Value: %d\r\n", sliderVal);
+
     set_fin_angle(sliderVal, FIN_PITCH);
     set_fin_angle(sliderVal, FIN_ROLL);
+    char message[40];
+    sprintf(message, "Pitch:%d Roll:0\r\n", sliderVal);
+    usart1_sendString(message);
 }
 
 #define DEBOUNCE_MS 20
@@ -118,7 +123,7 @@ int main(void)
             slider_loop();
             // servos only update at 50 Hz (20 ms), so no need to spin faster
             PORTD |= (1<<LED);
-            sendADCdata();
+            // sendADCdata();
             _delay_ms(20);
         }
     }
