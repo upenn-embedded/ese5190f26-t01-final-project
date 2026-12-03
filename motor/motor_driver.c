@@ -20,6 +20,9 @@
 // find by looking at where the motor is angled at a certain OCR1A value 1600/45 = 35.6
 #define DEGREES_TO_COUNTS 35.6f
 
+uint16_t counts;
+uint16_t counts2;
+
 // motor is activated by a 50hz square wave
 // it then sets it's position via the duty cycle
 // because of this, it makes sense to use non-inverting fast PWM
@@ -122,8 +125,8 @@ void set_fin_angle(float angle, fin_pair_t pair){
         angle = -45.0f;
 
     // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
-    uint16_t counts = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
-    uint16_t counts2 = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
+    counts = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
+    counts2 = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
   
 
     // safety clamp to the physical servo limits
