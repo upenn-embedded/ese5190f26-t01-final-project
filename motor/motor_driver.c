@@ -151,6 +151,7 @@ void sendADCdata(void){
 
         uint16_t pitch = counts;
         uint16_t roll = counts2;
+        printf("ADC Pitch:%d ADC Roll:%d\r\n", pitch, roll);
 
     sprintf(message, "Pitch:%d Roll:%d\r\n", pitch, roll);
     printf("%s", message);
