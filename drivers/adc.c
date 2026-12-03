@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "adc.h"
 #include "drivers/uart.h"
+#include "drivers/usart1.h"
+#include "imu/onboard_imu.h"
 
 void ADC_init(void) {
     DDRC &= ~(1 << PC0);  // PC0 as input
@@ -86,4 +88,15 @@ int8_t readSlider(void) {
     // hi .. 1023  ->  0 .. +45
     return (int8_t)((int32_t)(raw - hi) * SLIDER_MAX_DEG / (ADC_MAX - hi));
   
+}
+
+void sendADCdata(void){
+
+    char message[50];
+
+    int8_t read_slider = readSlider();
+
+    sprintf(message, "ADC value:%d", read_slider);
+    printf("%s", message);
+    usart1_sendString(message);
 }
