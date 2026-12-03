@@ -126,13 +126,19 @@ void set_fin_angle(float angle, fin_pair_t pair){
     // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
     adc_orientation[0] = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
     adc_orientation[1] = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
-  
+
+    counts = adc_orientation[0];
+    counts2 = adc_orientation[1];
 
     // safety clamp to the physical servo limits
     if (counts > FAR_RIGHT)
         counts = FAR_RIGHT;
     if (counts < FAR_LEFT)
         counts = FAR_LEFT;
+    if (counts2 > FAR_RIGHT)
+        counts2 = FAR_RIGHT;
+    if (counts2 < FAR_LEFT)
+        counts2 = FAR_LEFT;
 
     // OCR1A drives the pitch fins, OCR1B drives the roll fins
     if (pair == FIN_PITCH){
