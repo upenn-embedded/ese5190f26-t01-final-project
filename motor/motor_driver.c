@@ -20,8 +20,7 @@
 // find by looking at where the motor is angled at a certain OCR1A value 1600/45 = 35.6
 #define DEGREES_TO_COUNTS 35.6f
 
-uint16_t counts;
-uint16_t counts2;
+float adc_orientation[2];
 
 // motor is activated by a 50hz square wave
 // it then sets it's position via the duty cycle
@@ -125,8 +124,8 @@ void set_fin_angle(float angle, fin_pair_t pair){
         angle = -45.0f;
 
     // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
-    counts = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
-    counts2 = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
+    adc_orientation[0] = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
+    adc_orientation[1] = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
   
 
     // safety clamp to the physical servo limits
@@ -149,8 +148,8 @@ void set_fin_angle(float angle, fin_pair_t pair){
 void sendADCdata(void){
     char message[50];
 
-        uint16_t pitch = counts;
-        uint16_t roll = counts2;
+        uint16_t pitch = (int)adc_orientation[0];
+        uint16_t roll = (int)adc_orientation[1];
 
     sprintf(message, "Pitch:%d Roll:%d\r\n", pitch, roll);
     printf("%s", message);
