@@ -17,6 +17,8 @@ volatile uint8_t tilt_flag = 0;
 void mcu_int1_init(){
 
     DDRD &= ~(1 << IMU_INT1);
+
+    // INT1 related ISR calls
     EICRA |= (1 << ISC11) | (1 << ISC10);
     EIFR |= (1 << INTF1);
     EIMSK |= (1 << INT1);
