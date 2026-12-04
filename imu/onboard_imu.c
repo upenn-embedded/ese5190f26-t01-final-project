@@ -70,10 +70,10 @@ void Orientation(void)
     float az =(float)State[2];
 
     // Calculate pitch
-    orientation[1] = atan2f(-ax, sqrtf(ay*ay + az*az))* 180.0f / 3.14159f;
+    orientation[0] = atan2f(-ax, sqrtf(ay*ay + az*az))* 180.0f / 3.14159f;
 
     // Calculate roll
-    orientation[0] = atan2f(ay,az)* 180.0f / 3.14159f;
+    orientation[1] = atan2f(ay,az)* 180.0f / 3.14159f;
 
 
     // printf("Pitch: %d degrees\r\n", (int)orientation[0]);
