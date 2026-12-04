@@ -108,16 +108,16 @@ int main(void)
 
     printf("After IMU init\r\n");
     
-    //mcu_int1_init();
+    mcu_int1_init();
     sei();
 
     while (1){
         buttonPress();
-        if (buttonFlag == 1){
+        if (buttonFlag == 0){
             // IMU mode: fins follow the IMU, data goes out over Bluetooth
-            //if (tilt_flag){
-            //    tilt_recovery();
-            //}
+            if (tilt_flag){
+                tilt_recovery();
+            }
             
             imu_pwm();
             PORTD |= (1 << PD7);
@@ -129,9 +129,9 @@ int main(void)
         }
         else {
             // slider mode: fins follow the slider
-            //tilt_flag = 0;
-            //uint8_t src;
-            //IMU_read_d6d_src(&src);
+            tilt_flag = 0;
+            uint8_t src;
+            IMU_read_d6d_src(&src);
 
             slider_loop();
             // servos only update at 50 Hz (20 ms), so no need to spin faster
