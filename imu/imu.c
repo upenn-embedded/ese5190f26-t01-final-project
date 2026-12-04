@@ -64,7 +64,7 @@ int IMU_int1_init(void){
     if (tap_cfg0 != I2C_OK)
         return tap_cfg0;
 
-    cfg0 |= (1<<0);
+    cfg0 |= (1 << 6) | (1 << 0);
     tap_cfg0 = i2c_write_register(address, 0x56, cfg0);
     if (tap_cfg0 != I2C_OK)
         return tap_cfg0;
