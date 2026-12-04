@@ -7,10 +7,10 @@
 
 
 /* CURRENT PINS IN USE
-  * PB1: OCR1A Motor Control
-  * PB2: OCR1B Motor Control
-  * PD0: OCR3A Motor Control
-  * PD2: OCR3B Motor Control
+  * PB1: OCR1A Motor 1 Control
+  * PB2: OCR1B Motor 3 Control
+  * PD0: OCR3A Motor 2 Control
+  * PD2: OCR3B Motor 4 Control
   * PB3: Logic shifter input
   * PC4: IMU I2C SDA0
   * PC5: IMU I2C SCL0
