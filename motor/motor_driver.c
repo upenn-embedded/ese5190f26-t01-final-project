@@ -176,25 +176,6 @@ void initialize_fins(void){
     OCR3B = FIN4_AT_POS45;
     _delay_ms(2000);
 
-    // Move each fin to its calibrated neutral.
-    OCR1A = FIN1_MIDDLE;
-    OCR1B = FIN2_MIDDLE;
-    OCR3A = FIN3_MIDDLE;
-    OCR3B = FIN4_MIDDLE;
-    _delay_ms(500);
-
-    OCR1A = FIN1_AT_NEG45;
-    OCR1B = FIN2_AT_NEG45;
-    OCR3A = FIN3_AT_NEG45;
-    OCR3B = FIN4_AT_NEG45;
-    _delay_ms(500);
-
-    OCR1A = FIN1_AT_POS45;
-    OCR1B = FIN2_AT_POS45;
-    OCR3A = FIN3_AT_POS45;
-    OCR3B = FIN4_AT_POS45;
-    _delay_ms(500);
-
     // Return each fin to its calibrated neutral.
     OCR1A = FIN1_MIDDLE;
     OCR1B = FIN2_MIDDLE;
