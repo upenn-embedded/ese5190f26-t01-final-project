@@ -39,6 +39,6 @@ void tilt_recovery(void){
     i2c_status_t d6d_src = IMU_read_d6d_src(&src);
     if (d6d_src != I2C_OK)
         printf("D6D_SRC read failed: %d\r\n", d6d_src);
-    initalize_fins();
+    initialize_fins();
     _delay_ms(100);
 }
