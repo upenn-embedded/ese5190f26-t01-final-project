@@ -156,27 +156,26 @@ void set_fin_angle(float angle, fin_pair_t pair){
 // Go middle, then right, then left, then back to middle
 void initialize_fins(void){
 
-<<<<<<< HEAD
     // set OCR1A and OCR1B to middle
-    OCR1A = MIDDLE;
-    OCR1B = MIDDLE;
+    OCR1A = FIN1_MIDDLE;
+    OCR1B = FIN2_MIDDLE;
     // set OCR3A and OCR3B to middle
-    OCR3A = MIDDLE;
-    OCR3B = MIDDLE;
+    OCR3A = FIN3_MIDDLE;
+    OCR3B = FIN4_MIDDLE;
     _delay_ms(2000);
 
-    OCR1A = FAR_RIGHT;
-    OCR1B = FAR_LEFT;
-    OCR3A = FAR_RIGHT;
-    OCR3B = FAR_LEFT;
+    OCR1A = FIN1_AT_POS45;
+    OCR1B = FIN2_AT_NEG45;
+    OCR3A = FIN3_AT_POS45;
+    OCR3B = FIN4_AT_NEG45;
     _delay_ms(2000);
 
-    OCR1A = FAR_LEFT;
-    OCR1B = FAR_RIGHT;
-    OCR3A = FAR_LEFT;
-    OCR3B = FAR_RIGHT;
+    OCR1A = FIN1_AT_NEG45;
+    OCR1B = FIN2_AT_POS45;
+    OCR3A = FIN3_AT_NEG45;
+    OCR3B = FIN4_AT_POS45;
     _delay_ms(2000);
-=======
+
     // Move each fin to its calibrated neutral.
     OCR1A = FIN1_MIDDLE;
     OCR1B = FIN2_MIDDLE;
@@ -195,7 +194,6 @@ void initialize_fins(void){
     OCR3A = FIN3_AT_POS45;
     OCR3B = FIN4_AT_POS45;
     _delay_ms(500);
->>>>>>> a1480cd936e5c58326bb368dfd9f9ea1b37213c0
 
     // Return each fin to its calibrated neutral.
     OCR1A = FIN1_MIDDLE;

@@ -1,5 +1,5 @@
 #define F_CPU 16000000UL
-#define SCL_CLOCK 100000L
+#define SCL_CLOCK 50000L
 #include <stdint.h>
 #include <avr/io.h>
 #include <math.h>

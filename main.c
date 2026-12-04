@@ -35,6 +35,7 @@
 #include "drivers/adc.h"
 #include "motor/motor_driver.h"
 #include "imu/isr.h"
+#include "drivers/i2c.h"
 
 #define BUTTON PD4
 #define LED PD5
@@ -141,8 +142,10 @@ int main(void)
                     flatCount = 0;
                     uint8_t src;
                     i2c_status_t d6d_src = IMU_read_d6d_src(&src);
-                    if (d6d_src != I2C_OK)
+                    if (d6d_src != I2C_OK) {
                         printf("D6D_SRC read failed: %d\r\n", d6d_src);
+                
+                    }
                 }
                 // sendIMUdata over bluetooth and toggle LED while in recovery mode
                 _delay_ms(20);
