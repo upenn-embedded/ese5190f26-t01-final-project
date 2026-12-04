@@ -162,19 +162,19 @@ void initialize_fins(void){
     // set OCR3A and OCR3B to middle
     OCR3A = MIDDLE;
     OCR3B = MIDDLE;
-    _delay_ms(500);
+    _delay_ms(2000);
 
     OCR1A = FAR_RIGHT;
     OCR1B = FAR_LEFT;
     OCR3A = FAR_RIGHT;
     OCR3B = FAR_LEFT;
-    _delay_ms(500);
+    _delay_ms(2000);
 
     OCR1A = FAR_LEFT;
     OCR1B = FAR_RIGHT;
     OCR3A = FAR_LEFT;
     OCR3B = FAR_RIGHT;
-    _delay_ms(500);
+    _delay_ms(2000);
 
     // set OCR1A and OCR1B to middle
     OCR1A = MIDDLE;

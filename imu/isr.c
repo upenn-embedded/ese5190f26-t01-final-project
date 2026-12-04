@@ -12,7 +12,7 @@
 
 #define IMU_INT1 PD3
 
-volatile uint8_t tilt_flag = 0;
+volatile uint8_t tiltFlag = 0;
 
 void mcu_int1_init(){
 
@@ -23,11 +23,19 @@ void mcu_int1_init(){
     EIFR |= (1 << INTF1);
     EIMSK |= (1 << INT1);
 
+    // in case latch is high upon start, have INT1 release latch
+    if (PIND & (1 << IMU_INT1)){
+        uint8_t src;
+        i2c_status_t d6d_src = IMU_read_d6d_src(&src);
+        if (d6d_src != I2C_OK)
+            printf("D6D_SRC read failed: %d\r\n", d6d_src);
+    }
+
 }
 
 ISR(INT1_vect){
 
-    tilt_flag = 1;
+    tiltFlag = 1;
 }
 
 // clear the tilt flag, read in d6d_src (only way to get the IMU to release LIR holding INT1 high), 
@@ -36,7 +44,6 @@ void tilt_recovery(void){
 
     initialize_fins();
     _delay_ms(100);
-    tilt_flag = 0;
     uint8_t src;
     i2c_status_t d6d_src = IMU_read_d6d_src(&src);
     if (d6d_src != I2C_OK)
