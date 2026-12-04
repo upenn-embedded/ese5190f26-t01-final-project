@@ -27,7 +27,7 @@ int IMU_init(uint8_t addr){
 
     int int1_status = IMU_int1_init();
     if (int1_status != 0)
-        return int1_status
+        return int1_status;
 
     return 0;
 

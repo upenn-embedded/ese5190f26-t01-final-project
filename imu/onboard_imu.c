@@ -98,7 +98,7 @@ void AngularVelocity(void)
 // read d6d_src register
 int IMU_read_d6d_src(uint8_t *src){
 
-    return i2c_read_register(address, 0x1D, src);
+    return i2c_read_register(IMU_ADDR, 0x1D, src);
 }
 
 void sendIMUdata(void)
