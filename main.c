@@ -7,14 +7,17 @@
 
 
 /* CURRENT PINS IN USE
-  * PB1: Half of Motors
-  * PB2: Half of Motors
-  * PB3: Logic shifter input
+  * PB1: OCR1A Motor Control
+  * PB2: OCR1B Motor Control
+  * PD0: OCR3A Motor Control
+  * PD2: OCR3B Motor Control
+  * ISP: Logic shifter input
   * PC4: IMU I2C SDA0
   * PC5: IMU I2C SCL0
+  * PD3: IMU ISR1
   * PC0: ADC Input
   * PD4: Button Input
-  * PD0: LED Output
+  * PD5: LED Output
   */
 
 
@@ -31,6 +34,7 @@
 #include "imu/onboard_imu.h"
 #include "drivers/adc.h"
 #include "motor/motor_driver.h"
+#include "imu/isr.h"
 
 #define BUTTON PD4
 #define LED PD5
@@ -100,15 +104,20 @@ int main(void)
     
     printf("Before IMU init\r\n");
 
-   // uncomment this when imu is connected
     initialized_IMU();
 
     printf("After IMU init\r\n");
+    
+    mcu_int1_init();
+    sei();
 
     while (1){
         buttonPress();
         if (buttonFlag == 1){
             // IMU mode: fins follow the IMU, data goes out over Bluetooth
+            if (tilt_flag){
+                tilt_recovery();
+            }
             
             imu_pwm();
             PORTD |= (1 << PD7);
@@ -120,6 +129,10 @@ int main(void)
         }
         else {
             // slider mode: fins follow the slider
+            tilt_flag = 0;
+            uint8_t src;
+            IMU_read_d6d_src(&src);
+
             slider_loop();
             // servos only update at 50 Hz (20 ms), so no need to spin faster
             PORTD |= (1<<LED);

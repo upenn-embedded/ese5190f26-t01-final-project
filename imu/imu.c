@@ -25,6 +25,10 @@ int IMU_init(uint8_t addr){
     if (gyroscope != I2C_OK)
         return gyroscope;
 
+    int int1_status = IMU_int1_init();
+    if (int1_status != 0)
+        return int1_status
+
     return 0;
 
 }
@@ -43,6 +47,66 @@ int IMU_getAll(IMU_Data_t *imu){
 
     return 0;
 
+}
+
+/*
+relevant registers: 
+- TAP_CFGO 0x56 LIR, pin stays high until interrupt acknowledged, bit 0
+- TAP_CFG2 0x58, enables interrupts, bit 8
+- TAP_THS_6D 0x59, free fall detector register, 50 degree threshold sets bits 6:5
+- MD1_CFG 0x5E, routes interrupt to int1 pin of MCU, bit 3
+- D6D_SRC 0x1D, read off status report
+*/
+int IMU_int1_init(void){
+
+    uint8_t cfg0;
+    i2c_status_t tap_cfg0 = i2c_read_register(address, 0x56, &cfg0);
+    if (tap_cfg0 != I2C_OK)
+        return tap_cfg0;
+
+    cfg0 |= (1<<0);
+    tap_cfg0 = i2c_write_register(address, 0x56, cfg0);
+    if (tap_cfg0 != I2C_OK)
+        return tap_cfg0;
+
+    uint8_t cfg2;
+    i2c_status_t tap_cfg2 = i2c_read_register(address, 0x58, &cfg2);
+    if (tap_cfg2!= I2C_OK)
+        return tap_cfg2;
+    
+    cfg2 |= (1U << 7);
+    tap_cfg2 = i2c_write_register(address, 0x58, cfg2);
+    if (tap_cfg2 != I2C_OK)
+        return tap_cfg2;
+
+    uint8_t ths_6d;
+    i2c_status_t tap_ths_6d = i2c_read_register(address, 0x59, &ths_6d);
+    if (tap_ths_6d != I2C_OK)
+        return tap_ths_6d;
+
+    // datasheet recommended clearing these two bits first
+    ths_6d &= ~(0b11 << 5);
+    ths_6d |= (0b11 << 5);
+    tap_ths_6d = i2c_write_register(address, 0x59, ths_6d);
+    if (tap_ths_6d != I2C_OK)
+        return tap_ths_6d;
+
+    uint8_t cfg;
+    i2c_status_t md1_cfg = i2c_read_register(address, 0x5E, &cfg);
+    if (md1_cfg != I2C_OK)
+        return md1_cfg;
+
+    cfg |= (1U << 2);
+    md1_cfg = i2c_write_register(address, 0x5E, cfg);
+    if (md1_cfg != I2C_OK)
+        return md1_cfg;
+
+    uint8_t src;
+    i2c_status_t d6d_src = i2c_read_register(address, 0x1D, &src);
+    if (d6d_src != I2C_OK)
+        return d6d_src;
+
+    return 0;
 }
 
 // helper functions but we don't actually need these for our IMU

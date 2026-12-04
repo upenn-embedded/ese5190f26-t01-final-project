@@ -10,6 +10,8 @@
 #include "drivers/i2c.h"
 #include <math.h>
 #include "drivers/usart1.h"
+#include "onboard_imu.h"
+
 #define IMU_ADDR 0x6B
 //store the 6 measurements
 int16_t State[6];
@@ -91,6 +93,12 @@ void AngularVelocity(void)
    // printf("Angular Velocity X: %d deg/s\r\n",(int)angularVelocity[0]);
     // printf("Angular Velocity Y: %d deg/s\r\n",(int)angularVelocity[1]);
     printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
+}
+
+// read d6d_src register
+int IMU_read_d6d_src(uint8_t *src){
+
+    return i2c_read_register(address, 0x1D, src);
 }
 
 void sendIMUdata(void)
