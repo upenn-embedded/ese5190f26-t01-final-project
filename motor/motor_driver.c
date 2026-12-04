@@ -130,7 +130,7 @@ void set_fin_angle(float angle, fin_pair_t pair){
     uint16_t counts = adc_orientation[0];
     uint16_t counts2 = adc_orientation[1];
 
-    printf("Counts: %d Counts2: %d\r\n", counts, counts2);
+    // printf("Counts: %d Counts2: %d\r\n", counts, counts2);
 
     // safety clamp to the physical servo limits
     if (counts > FAR_RIGHT)
@@ -151,6 +151,38 @@ void set_fin_angle(float angle, fin_pair_t pair){
         OCR3A = counts;
         OCR3B = counts2;
     }
+}
+
+// Go middle, then right, then left, then back to middle
+void initialize_fins(void){
+
+    // set OCR1A and OCR1B to middle
+    OCR1A = MIDDLE;
+    OCR1B = MIDDLE;
+    // set OCR3A and OCR3B to middle
+    OCR3A = MIDDLE;
+    OCR3B = MIDDLE;
+    _delay_ms(500);
+
+    OCR1A = FAR_RIGHT;
+    OCR1B = FAR_LEFT;
+    OCR3A = FAR_RIGHT;
+    OCR3B = FAR_LEFT;
+    _delay_ms(500);
+
+    OCR1A = FAR_LEFT;
+    OCR1B = FAR_RIGHT;
+    OCR3A = FAR_LEFT;
+    OCR3B = FAR_RIGHT;
+    _delay_ms(500);
+
+    // set OCR1A and OCR1B to middle
+    OCR1A = MIDDLE;
+    OCR1B = MIDDLE;
+    // set OCR3A and OCR3B to middle
+    OCR3A = MIDDLE;
+    OCR3B = MIDDLE;
+
 }
 
 void sendADCdata(void){

@@ -25,6 +25,7 @@ typedef struct
 
 } IMU_Data_t;
 
+int IMU_int1_init(void);
 int IMU_init(uint8_t addr);
 
 /*

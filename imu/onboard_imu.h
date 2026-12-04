@@ -9,5 +9,6 @@ void readIMU(void);
 void Orientation(void);
 void AngularVelocity(void);
 void sendIMUdata(void);
+int IMU_read_d6d_src(uint8_t *src);
 
 #endif
