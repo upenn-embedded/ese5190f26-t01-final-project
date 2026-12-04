@@ -111,13 +111,13 @@ void imu_pwm(void){
     Orientation();
     
     // Keep the existing opposing command directions for each fin pair.
-    OCR1A = angle_to_counts(orientation[0], FIN1_MIDDLE,
+    OCR1A = angle_to_counts(-orientation[0], FIN1_MIDDLE,
                             FIN1_AT_NEG45, FIN1_AT_POS45);
-    OCR1B = angle_to_counts(orientation[0], FIN2_MIDDLE,
+    OCR1B = angle_to_counts(-orientation[0], FIN2_MIDDLE,
                             FIN2_AT_NEG45, FIN2_AT_POS45);
-    OCR3A = angle_to_counts(orientation[1], FIN3_MIDDLE,
+    OCR3A = angle_to_counts(-orientation[1], FIN3_MIDDLE,
                             FIN3_AT_NEG45, FIN3_AT_POS45);
-    OCR3B = angle_to_counts(orientation[1], FIN4_MIDDLE,
+    OCR3B = angle_to_counts(-orientation[1], FIN4_MIDDLE,
                             FIN4_AT_NEG45, FIN4_AT_POS45);
     
 }
