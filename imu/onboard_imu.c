@@ -95,6 +95,7 @@ void AngularVelocity(void)
     printf("Angular Velocity Z: %d deg/s\r\n",(int)angularVelocity[2]);
 }
 
+// read d6d_src register
 int IMU_read_d6d_src(uint8_t *src){
 
     return i2c_read_register(address, 0x1D, src);

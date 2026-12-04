@@ -49,11 +49,11 @@ int IMU_getAll(IMU_Data_t *imu){
 
 }
 
-/*some notes: 
-relevant registers are 
+/*
+relevant registers: 
 - TAP_CFGO 0x56 LIR, pin stays high until interrupt acknowledged, bit 0
 - TAP_CFG2 0x58, enables interrupts, bit 8
-- TAP_THS_6D 0x59, free fall detector register, bits 6:5
+- TAP_THS_6D 0x59, free fall detector register, 50 degree threshold sets bits 6:5
 - MD1_CFG 0x5E, routes interrupt to int1 pin of MCU, bit 3
 - D6D_SRC 0x1D, read off status report
 */
@@ -84,6 +84,7 @@ int IMU_int1_init(void){
     if (tap_ths_6d != I2C_OK)
         return tap_ths_6d;
 
+    // datasheet recommended clearing these two bits first
     ths_6d &= ~(0b11 << 5);
     ths_6d |= (0b11 << 5);
     tap_ths_6d = i2c_write_register(address, 0x59, ths_6d);

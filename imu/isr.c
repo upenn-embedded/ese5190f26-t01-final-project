@@ -1,3 +1,5 @@
+#define F_CPU 16000000UL
+
 #include <avr/io.h>
 #include <stdio.h>
 #include <util/delay.h>
@@ -5,6 +7,7 @@
 #include "drivers/uart.h"
 #include "drivers/i2c.h"
 #include "motor/motor_driver.h"
+#include "imu/onboard_imu.h"
 #include <avr/interrupt.h>
 
 #define IMU_INT1 PD3;
@@ -31,7 +34,9 @@ void tilt_recovery(void){
 
     tilt_flag = 0;
     uint8_t src;
-    IMU_read_d6d_src(&src);
-    intialize_fins();
+    i2c_status_t d6d_src = IMU_read_d6d_src(&src);
+    if (d6d_src != I2C_OK)
+        printf("D6D_SRC read failed: %d\r\n", d6d_src);
+    initalize_fins();
     _delay_ms(100);
 }
