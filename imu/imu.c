@@ -86,7 +86,7 @@ int IMU_int1_init(void){
 
     // datasheet recommended clearing these two bits first
     ths_6d &= ~(0b11 << 5);
-    ths_6d |= (0b01 << 5);
+    ths_6d |= (0b11 << 5);
     tap_ths_6d = i2c_write_register(address, 0x59, ths_6d);
     if (tap_ths_6d != I2C_OK)
         return tap_ths_6d;
