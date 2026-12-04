@@ -52,8 +52,8 @@ void slider_loop(void){
     set_fin_angle(sliderVal, FIN_PITCH);
     set_fin_angle(sliderVal, FIN_ROLL);
     char message[40];
-    sprintf(message, "Pitch:%d Roll:0\r\n", sliderVal);
-    usart1_sendString(message);
+    sprintf(message, "Pitch:%d Roll:%d\r\n", sliderVal, sliderVal);
+usart1_sendString(message);
 }
 
 #define DEBOUNCE_MS 20
@@ -107,7 +107,7 @@ int main(void)
 
     while (1){
         buttonPress();
-        if (buttonFlag == 0){
+        if (buttonFlag == 1){
             // IMU mode: fins follow the IMU, data goes out over Bluetooth
             
             imu_pwm();
