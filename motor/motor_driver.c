@@ -1,6 +1,7 @@
 #define F_CPU 16000000UL
 
 #include <avr/io.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <util/delay.h>
 #include "imu/imu.h"
@@ -11,14 +12,46 @@
 #include "motor/motor_driver.h"
 #include <math.h>
 
-// set predetermined values
-#define MIDDLE 3200
-#define FAR_RIGHT 4800
-#define FAR_LEFT 1600
+// Timer 1 and Timer 3 run at 2 MHz, so each compare count is 0.5 us.
+// These values are the measured safe pulse widths converted to timer counts.
+// The +/-45 degree command range maps linearly from each fin's neutral to
+// its measured safe endpoints.
+#define MAX_FIN_ANGLE 45.0f
 
-// need to scale the degrees the motor is moving into counts to set OCR1A and OCR1B
-// find by looking at where the motor is angled at a certain OCR1A value 1600/45 = 35.6
-#define DEGREES_TO_COUNTS 35.6f
+#define FIN1_MIDDLE       2960U  // PB1, 1.48 ms
+#define FIN1_AT_NEG45     3680U  // PB1, 1.84 ms
+#define FIN1_AT_POS45     2300U  // PB1, 1.15 ms
+
+#define FIN2_MIDDLE       3000U  // PB2, 1.50 ms
+#define FIN2_AT_NEG45     2300U  // PB2, 1.15 ms
+#define FIN2_AT_POS45     3640U  // PB2, 1.82 ms
+
+#define FIN3_MIDDLE       3000U  // PD0, 1.50 ms
+#define FIN3_AT_NEG45     3720U  // PD0, 1.86 ms
+#define FIN3_AT_POS45     2340U  // PD0, 1.17 ms
+
+#define FIN4_MIDDLE       3140U  // PD2, 1.57 ms
+#define FIN4_AT_NEG45     2460U  // PD2, 1.23 ms
+#define FIN4_AT_POS45     3840U  // PD2, 1.92 ms
+
+static uint16_t angle_to_counts(float angle,
+                                uint16_t middle,
+                                uint16_t at_neg45,
+                                uint16_t at_pos45)
+{
+    if (angle < -MAX_FIN_ANGLE)
+        angle = -MAX_FIN_ANGLE;
+    if (angle > MAX_FIN_ANGLE)
+        angle = MAX_FIN_ANGLE;
+
+    if (angle < 0.0f) {
+        return (uint16_t)(middle +
+            (-angle / MAX_FIN_ANGLE) * ((float)at_neg45 - middle) + 0.5f);
+    }
+
+    return (uint16_t)(middle +
+        (angle / MAX_FIN_ANGLE) * ((float)at_pos45 - middle) + 0.5f);
+}
 
 float adc_orientation[2];
 
@@ -52,12 +85,11 @@ void pwm_init(void){
     // period is TOP + 1
     ICR1 = 39999;
     ICR3 = 39999;
-    // set OCR1A and OCR1B to middle
-    OCR1A = MIDDLE;
-    OCR1B = MIDDLE;
-    // set OCR3A and OCR3B to middle
-    OCR3A = MIDDLE;
-    OCR3B = MIDDLE;
+    // Start each fin at its individually calibrated neutral pulse.
+    OCR1A = FIN1_MIDDLE;
+    OCR1B = FIN2_MIDDLE;
+    OCR3A = FIN3_MIDDLE;
+    OCR3B = FIN4_MIDDLE;
     
     // mode 14: Fast PWM where top is ICR1. Our period is 50hz = 20ms or TOP + 1,
     // so 0.02*16000000 = 320000 <- our top value with no prescaler
@@ -78,35 +110,15 @@ void imu_pwm(void){
     // pull orientation values
     Orientation();
     
-    // set pitch and roll to be the orientation difference from the middle multiplied by our degrees to counts scaler
-    float pitch = MIDDLE - orientation[0] * DEGREES_TO_COUNTS;
-    float roll = MIDDLE - orientation[1] * DEGREES_TO_COUNTS;
-    float pitch2 = MIDDLE + orientation[0] * DEGREES_TO_COUNTS;
-    float roll2 = MIDDLE + orientation[1] * DEGREES_TO_COUNTS;
-    
-    // clamp pitch and roll to the 45 degree max values
-    if (pitch > FAR_RIGHT)
-        pitch = FAR_RIGHT;
-    if (pitch < FAR_LEFT)
-        pitch = FAR_LEFT;
-    if (pitch2 > FAR_RIGHT)
-        pitch2 = FAR_RIGHT;
-    if (pitch2 < FAR_LEFT)
-        pitch2 = FAR_LEFT;
-    if (roll > FAR_RIGHT)
-        roll = FAR_RIGHT;
-    if (roll < FAR_LEFT)
-        roll = FAR_LEFT;
-    if (roll2 > FAR_RIGHT)
-        roll2 = FAR_RIGHT;
-    if (roll2 < FAR_LEFT)
-        roll2 = FAR_LEFT;
-    
-    // update OCR1A, OCR1B, OCR3A, and OCR3B
-    OCR1A = pitch;
-    OCR1B = pitch2;
-    OCR3A = roll;
-    OCR3B = roll2;
+    // Keep the existing opposing command directions for each fin pair.
+    OCR1A = angle_to_counts(orientation[0], FIN1_MIDDLE,
+                            FIN1_AT_NEG45, FIN1_AT_POS45);
+    OCR1B = angle_to_counts(orientation[0], FIN2_MIDDLE,
+                            FIN2_AT_NEG45, FIN2_AT_POS45);
+    OCR3A = angle_to_counts(orientation[1], FIN3_MIDDLE,
+                            FIN3_AT_NEG45, FIN3_AT_POS45);
+    OCR3B = angle_to_counts(orientation[1], FIN4_MIDDLE,
+                            FIN4_AT_NEG45, FIN4_AT_POS45);
     
 }
 
@@ -116,38 +128,26 @@ This will work directly in conjunction with the function in adc.c which reads th
 a -45 to +45 value based on the position of the slider.
 */
 void set_fin_angle(float angle, fin_pair_t pair){
+    uint16_t counts;
+    uint16_t counts2;
 
-    // clamp the requested angle to the +/- 45 degree range
-    if (angle > 45.0f)
-        angle = 45.0f;
-    if (angle < -45.0f)
-        angle = -45.0f;
-
-    // convert degrees to counts, same convention as imu_pwm (MIDDLE - angle * scaler)
-    adc_orientation[0] = (uint16_t)(MIDDLE - angle * DEGREES_TO_COUNTS);
-    adc_orientation[1] = (uint16_t)(MIDDLE + angle * DEGREES_TO_COUNTS);
-
-    uint16_t counts = adc_orientation[0];
-    uint16_t counts2 = adc_orientation[1];
-
-    // printf("Counts: %d Counts2: %d\r\n", counts, counts2);
-
-    // safety clamp to the physical servo limits
-    if (counts > FAR_RIGHT)
-        counts = FAR_RIGHT;
-    if (counts < FAR_LEFT)
-        counts = FAR_LEFT;
-    if (counts2 > FAR_RIGHT)
-        counts2 = FAR_RIGHT;
-    if (counts2 < FAR_LEFT)
-        counts2 = FAR_LEFT;
-
-    // OCR1A drives the pitch fins, OCR1B drives the roll fins
     if (pair == FIN_PITCH){
+        counts = angle_to_counts(angle, FIN1_MIDDLE,
+                                 FIN1_AT_NEG45, FIN1_AT_POS45);
+        counts2 = angle_to_counts(angle, FIN2_MIDDLE,
+                                  FIN2_AT_NEG45, FIN2_AT_POS45);
+        adc_orientation[0] = counts;
+        adc_orientation[1] = counts2;
         OCR1A = counts;
-        OCR1B= counts2;
+        OCR1B = counts2;
     }
     else if (pair == FIN_ROLL){
+        counts = angle_to_counts(angle, FIN3_MIDDLE,
+                                 FIN3_AT_NEG45, FIN3_AT_POS45);
+        counts2 = angle_to_counts(angle, FIN4_MIDDLE,
+                                  FIN4_AT_NEG45, FIN4_AT_POS45);
+        adc_orientation[0] = counts;
+        adc_orientation[1] = counts2;
         OCR3A = counts;
         OCR3B = counts2;
     }
@@ -156,6 +156,7 @@ void set_fin_angle(float angle, fin_pair_t pair){
 // Go middle, then right, then left, then back to middle
 void initialize_fins(void){
 
+<<<<<<< HEAD
     // set OCR1A and OCR1B to middle
     OCR1A = MIDDLE;
     OCR1B = MIDDLE;
@@ -175,13 +176,32 @@ void initialize_fins(void){
     OCR3A = FAR_LEFT;
     OCR3B = FAR_RIGHT;
     _delay_ms(2000);
+=======
+    // Move each fin to its calibrated neutral.
+    OCR1A = FIN1_MIDDLE;
+    OCR1B = FIN2_MIDDLE;
+    OCR3A = FIN3_MIDDLE;
+    OCR3B = FIN4_MIDDLE;
+    _delay_ms(500);
 
-    // set OCR1A and OCR1B to middle
-    OCR1A = MIDDLE;
-    OCR1B = MIDDLE;
-    // set OCR3A and OCR3B to middle
-    OCR3A = MIDDLE;
-    OCR3B = MIDDLE;
+    OCR1A = FIN1_AT_NEG45;
+    OCR1B = FIN2_AT_NEG45;
+    OCR3A = FIN3_AT_NEG45;
+    OCR3B = FIN4_AT_NEG45;
+    _delay_ms(500);
+
+    OCR1A = FIN1_AT_POS45;
+    OCR1B = FIN2_AT_POS45;
+    OCR3A = FIN3_AT_POS45;
+    OCR3B = FIN4_AT_POS45;
+    _delay_ms(500);
+>>>>>>> a1480cd936e5c58326bb368dfd9f9ea1b37213c0
+
+    // Return each fin to its calibrated neutral.
+    OCR1A = FIN1_MIDDLE;
+    OCR1B = FIN2_MIDDLE;
+    OCR3A = FIN3_MIDDLE;
+    OCR3B = FIN4_MIDDLE;
 
 }
 
