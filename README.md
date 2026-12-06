@@ -173,7 +173,7 @@ In the following week (11/23-11/25) we will work towards our MVP. This includes 
 ## MVP Demo
 The MVP successfullly demonstrated manual and automatic servo control with push-button mode switching, an LED mode indication, and wireless Bluetooth IMU telemetry. We saw accurate pitch and roll measurements and the servos responding correctly to the IMU orientation. The ADC readings corresponded correctly with the slider position and in manual mode, controlled the servo positions. The pushbutton switched between manual and automatic mode, with an LED indicator when in manual mode. Live IMU data was recieved in Python via Bluetooth on our laptop. A new system block diagram was created and demo was completed. The next steps include verifying the timing requirements for our system, completing the mechanical assembly, and creating a telemetry interface with the Bluetooth data.
 
-![Block diagram 2](New_block.png)
+![Block diagram 2](verification_schematic_images/New_block.png)
 
 ## Final Report
 
