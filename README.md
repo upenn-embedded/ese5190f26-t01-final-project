@@ -236,10 +236,9 @@ A total of 13 requirements were established during the project proposal. Six req
 
 ### 4. Conclusion
 
-What did you learn from it?
+Once we had finished installing the motors, IMU (intertial measurement unit), and strapping the extra electronics to the side of the rocket, being able to control our fins with the slider in manual mode, then clicking a button and seeing the fins automatically correct themselves based off of the IMU's position, filled us with a sense of accomplishment we weren't expecting. We are incredibly proud of how this project turned out, as well as how well we worked as a team to get this done.
 
-- A lot. Technical aspects like I2C, USART/bluetooth communcation, general ability to write drivers, etc
-- More philisophically: being able to roll with the punches, think on our feet, and move quickly
+We learned a lot. Between writing I2C, USART, motor, and IMU drivers, to learning how to effectively troubleshoot communication signals and process orientation data, this whole month kept us busy. Less technically but more philisophically, we learned how to roll with the punches, think on our feet, and work quickly. Much of our success comes back to how we worked as a team.
 
 What went well?
 
