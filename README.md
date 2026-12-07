@@ -236,6 +236,41 @@ A total of 13 requirements were established during the project proposal. Six req
 
 ### 4. Conclusion
 
+What did you learn from it?
+
+- A lot. Technical aspects like I2C, USART/bluetooth communcation, general ability to write drivers, etc
+- More philisophically: being able to roll with the punches, think on our feet, and move quickly
+
+What went well?
+
+- Working as a team, splitting up work evenly and holding each other accountable for the work that we were doing.
+- Knowing when to push to add features that are worthwhile and knowing when to hold back.
+
+What accomplishments are you proud of?
+
+- Writing the external interrupt for the IMU. Following through with every hardware and software requirement we set out to accomplish (within reason)
+
+What did you learn/gain from this experience?
+
+- Learned that the length of I2C communcation wiring ACTUALLY matters. When it's said in class you kind of don't have any concept for what the limited length is, now we do.
+- On a serious note, gained exposure to writing drivers for different devices, understanding how to search a massive datasheet for specific information that we need, 
+
+Did you have to change your approach?
+
+- Originally, we thought that all team members would touch every part of this project. Due to conflicting schedules, interest in some parts of the project over others, and practical experience, this quickly became infeasible, so we pivotted to splitting the remaining work evenly between machining the rocket, writing the motor/IMU drivers, and handling the bluetooth communication. This allowed each member to focus on their own subfield and surprisingly made it easier come together and combine all of our work to create a functioning product.
+
+What could have been done differently?
+
+- We realized close to the due date that we were not meeting one of the topic requirements (power management) that we set out to originally accomplish. It became apparent that this would be too difficult to try and implment so we needed to pivot and meet a different requirement. This is when implementing an ISR was floated around. While still working towards finishing the project, we tasked one team memeber with trying to work on this. It ended up all working out, and adding the ISR implemented a feature that was visibly more interesting than any sort of power management could have been, however, it would have saved us a lot of time and energy if we had caught this sooner.
+
+Did you encounter obstacles that you didn’t anticipate?
+
+- One obstacle that we had to deal with was balancing neatness with a finished working product. This specifically became troublesome while wiring the MCU to both the IMU and motors. We wanted to keep all of the electronics self contained inside the body of the rocket, but this made it increasingly difficult to troubleshoot once we had everything wired up. There seemed to be a lag in communication between turning the rocket and the motors response as well as in going between manual and automatic mode. Taking the electronics out and taping them to the side of the rocket made it much easier to troubleshoot and we quickly realized that the response timing issue was due to the length of the wires connecting the IMU to the ATMEGA328PB. Even one extension wire caused some delay issues. Shortening the length of these wires while increasing the SCL clock from 100k to 400k fixed these communcation issues and had it responding at the same rate as when we tested the motors on the bench.
+
+What could be the next step for this project?
+
+- Next steps would be actually trying to launch this and see how it performs in real time.
+
 ## References
 
 
