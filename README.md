@@ -45,7 +45,7 @@ Houston, we have a problem.
     </td>
     <td width="50%" align="center" valign="top">
       <img src="general_images/happy_rocket.JPG" alt="The rocket displayed in front of a group of people" width="440"><br>
-      <em>Graham reacting to the ISR working in action.</em>
+      <em>A group reacting to the ISR working in action.</em>
     </td>
   </tr>
   <tr>
@@ -56,6 +56,16 @@ Houston, we have a problem.
     <td width="50%" align="center" valign="top">
       <img src="general_images/IMG_7036.jpg" alt="Graham using a logic analyzer" width="300"><br>
       <em>Graham using the logic analyzer to try and debug communication issues between the IMU and ATMEGA328PB.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="verification_schematic_images/Circuit Model.png" alt="circuit model" width="300"><br>
+      <em>Our rockets circuit model.</em>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="verification_schematic_images/New_block.png" alt="block diagram" width="300"><br>
+      <em>A block diagram that illustrates the main components of our rocket.</em>
     </td>
   </tr>
 </table>
@@ -75,7 +85,7 @@ The final prototype was evaluated against the seven software requirements establ
 | **SRS-04** | Calculate the desired positions of the four fins using gyroscope and accelerometer data every 20 ms in automatic mode. | Not selected for formal validation. | Automatic fin control was successfully implemented using pitch and roll calculated from accelerometer measurements. The final implementation did not incorporate gyroscope measurements. | — |
 | **SRS-05** | Read the potentiometer voltage using the ADC every 20 ms and calculate the desired canard positions in manual mode. | Not selected for formal validation. | The 10-bit ADC converted the B10K slider voltage into values between 0 and 1023, which were mapped to fin angles between −45° and +45°. A deadband was implemented around the center position to prevent unwanted fin movement. | — |
 | **SRS-06** | Transmit IMU measurements and desired canard positions to the laptop through Bluetooth at 9600 baud. | Not selected for formal validation. | USART1 communication between the ATmega328PB and ESP32-S3 operated at 9600 baud. A separate serial interface operated at 115200 baud for debugging. Pitch and roll were transmitted to the laptop through BLE. The original requirement was worded incorrectly, as BLE communication itself does not use a UART baud rate. Transmission of desired canard positions was not confirmed. | — |
-| **SRS-07** | Display a vectorized representation of the rocket's orientation in space on the computer. | The rocket was connected to a laptop through Bluetooth and tilted in different directions. The displayed orientation data and corresponding fin movements were observed. | The computer successfully displayed real-time pitch and roll measurements along with a visual representation of the fin control system. As the rocket's orientation changed, the displayed data updated accordingly, demonstrating successful communication between the rocket and the laptop. | ![Orientation and Fin Control Display](SRS07.jpeg) |
+| **SRS-07** | Display a vectorized representation of the rocket's orientation in space on the computer. | The rocket was connected to a laptop through Bluetooth and tilted in different directions. The displayed orientation data and corresponding fin movements were observed. | The computer successfully displayed real-time pitch and roll measurements along with a visual representation of the fin control system. As the rocket's orientation changed, the displayed data updated accordingly, demonstrating successful communication between the rocket and the laptop. | ![Orientation and Fin Control Display](verification_schematic_images/SRS07.jpeg) |
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
