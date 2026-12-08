@@ -5,7 +5,8 @@ plugins:
 title: Houston, we have a problem
 description: Simulated rocket tracking system
 url: https://upenn-embedded.github.io
-baseurl: /houston-we-have-a-problem
+# GitHub Pages serves this project under the publishing repository's name.
+baseurl: /ese5190f26-t01-final-project
 
 github:
   zip_url: http://houston-we-have-a-problem/download.zip
