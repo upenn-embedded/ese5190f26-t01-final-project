@@ -89,7 +89,7 @@ The final prototype was evaluated against the six hardware requirements establis
 
 | ID | Requirement | Testing Procedure | Results | Evidence |
 | --- | --- | --- | --- | --- |
-| **HRS-01** | Drive four servo motors using PWM at 50 Hz with a range of motion of ±45°. | The PWM period was measured using an oscilloscope during Sprint 1. The fins were commanded to their maximum positive and negative positions to demonstrate their range of motion. | Four servo motors were successfully controlled using Timer 1 and Timer 3 on the ATmega328PB. Four individual PWM outputs were configured to operate at 50 Hz, with desired fin angles between −45° and +45°. | Add two pictures demonstrating 45° displacement. |
+| **HRS-01** | Drive four servo motors using PWM at 50 Hz with a range of motion of ±45°. | The PWM period was measured using an oscilloscope during Sprint 1. The fins were commanded to their maximum positive and negative positions to demonstrate their range of motion. | Four servo motors were successfully controlled using Timer 1 and Timer 3 on the ATmega328PB. Four individual PWM outputs were configured to operate at 50 Hz, with desired fin angles between −45° and +45°. | See demo videos for evidence. |
 | **HRS-02** | Use an LSM6DSO IMU communicating through I2C to estimate the rocket's orientation. | The rocket was tilted in different directions while the IMU measurements and calculated orientation values were monitored. | I2C communication was successfully established using SDA and SCL. Accelerometer measurements were used to calculate pitch and roll, which served as inputs to the automatic fin control system. | ![IMU Data](verification_schematic_images/IMU%20data.png) |
 | **HRS-03** | Communicate with a PC through a Bluetooth module using USART1 at 9600 baud. | Not selected for formal validation. | The ATmega328PB communicated with the ESP32-S3 through USART1 at 9600 baud. A logic level shifter accommodated the different operating voltages. The ESP32-S3 transmitted orientation data to the laptop through BLE. A separate serial interface operating at 115200 baud was used for debugging. | — |
 | **HRS-04** | Power all devices using a battery supply and provide a regulated 5 V supply to the MCU. | The electronic components were connected to battery packs to evaluate operation independently of an external wired power source. | Battery packs were incorporated into the system to support portable operation. |
@@ -118,16 +118,9 @@ A total of 13 requirements were established during the project proposal. Six req
 
 ### 4. Conclusion
 
-Once we had finished installing the motors, IMU (intertial measurement unit), and strapping the extra electronics to the side of the rocket, being able to control our fins with the slider in manual mode, then clicking a button and seeing the fins automatically correct themselves based off of the IMU's position, filled us with a sense of accomplishment we weren't expecting. We are incredibly proud of how this project turned out, as well as how well we worked as a team to get this done.
+We learned a lot. Between writing I2C, USART, motor, and IMU drivers, to learning how to effectively troubleshoot communication signals and process orientation data, this whole month kept us busy. Less technically but more philisophically, we learned how to roll with the punches, think on our feet, and work quickly. Much of our success came back to how we worked as a team. Although we started off by planning to have each team member touch every part of the project, it quickly became clear that because of people's schedules and general interest in one side of the project over another, that splitting up the work evenly was much more feasible. In the end, Zeno took up the machining and 3D printing of components and of the rocket, Graham spent much of his time writing the ISR and I2C, IMU, and motor drivers, and Caitlin spent her time working out how to calculate the canards positions from IMU data, programming the ESP32 for BLE, writing the USART driver, and working on the GUI. To hold each other accountable, we used the weekly sprints and MVP demo as check-ins, making sure to use these times as a moment to combine sections of the system together.
 
-We learned a lot. Between writing I2C, USART, motor, and IMU drivers, to learning how to effectively troubleshoot communication signals and process orientation data, this whole month kept us busy. Less technically but more philisophically, we learned how to roll with the punches, think on our feet, and work quickly. Much of our success comes back to how we worked as a team. 
-
-What went well?
-
-- We worked well as a team, splitting up work evenly and holding each other accountable for the work that we were doing.
-- We tested individual components and sections of the system before combining them into the final system
-- We successfully met our Sprint and MVP deadlines and allowed us to focus on integration and troubleshooting on our final week
-- We knew when to push to add features that are worthwhile and knowing when to hold back.
+Successfully meeting these deadlines enabled us to focus on overall integration and troubleshooting during our final week. We ended up making the most of this time, as we ran into several issues as we approached demo day. One of the first challenges we faced, was trying to troubleshoot any issues that we were facing when our integrated components were inside of the rocket. 
 
 What accomplishments are you proud of?
 
@@ -142,14 +135,12 @@ On a serious note, we gained exposure to writing drivers for different devices, 
 
 Did you have to change your approach?
 
-- Originally, we thought that all team members would touch every part of this project. Due to conflicting schedules, interest in some parts of the project over others, and practical experience, this quickly became infeasible, so we pivotted to splitting the remaining work evenly between machining the rocket, writing the motor/IMU drivers, and handling the bluetooth communication. This allowed each member to focus on their own subfield and surprisingly made it easier come together and combine all of our work to create a functioning product.
 Originally, we planned to use both the gyroscope and accelerometer measurements but determined that pitch and roll from the accelerometer were sufficient.
 We also changed the mechanical design from internally mounted electronics to externally mounted electronics.
 
 What could have been done differently?
 
 - We realized close to the due date that we were not meeting one of the topic requirements (power management) that we set out to originally accomplish. It became apparent that this would be too difficult to try and implment so we needed to pivot and meet a different requirement. This is when implementing an ISR was floated around. While still working towards finishing the project, we tasked one team memeber with trying to work on this. It ended up all working out, and adding the ISR implemented a feature that was visibly more interesting than any sort of power management could have been, however, it would have saved us a lot of time and energy if we had caught this sooner.
-
 
 Did you encounter obstacles that you didn’t anticipate?
 
@@ -159,6 +150,8 @@ What could be the next step for this project?
 
 A cool next step (in the far future) would be actually trying to launch this rocket and see how it performs in real time.
 Another thing we could do is improve the orientation estimation by combining accelerometer and gyrocscope measurmeents. Additionally, we could measure battery life and improve our power system.
+
+Once we had finished installing the motors, IMU (intertial measurement unit), and strapping the extra electronics to the side of the rocket, being able to control our fins with the slider in manual mode, then clicking a button and seeing the fins automatically correct themselves based off of the IMU's position, filled us with a sense of accomplishment we weren't expecting. We are incredibly proud of how this project turned out, as well as how well we worked as a team to get this done.
 
 ## Final Project Proposal
 
