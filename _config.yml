@@ -3,8 +3,9 @@ plugins:
 - jekyll-remote-theme # add this line to the plugins list if you already have one
 
 title: Houston, we have a problem
-description: Simulated rocket tracking system 
+description: Simulated rocket tracking system
+url: https://upenn-embedded.github.io
+baseurl: /houston-we-have-a-problem
 
 github:
   zip_url: http://houston-we-have-a-problem/download.zip
-  another_url: https://upenn-embedded.github.io/houston-we-have-a-problem/

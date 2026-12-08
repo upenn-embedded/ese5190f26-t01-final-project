@@ -1,0 +1,47 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+body {
+  background-color: #070d1d;
+  background-image:
+    radial-gradient(circle at 19px 27px, rgba(255, 255, 255, 0.75) 1px, transparent 2px),
+    radial-gradient(circle at 57px 41px, rgba(180, 211, 255, 0.65) 1px, transparent 2px),
+    radial-gradient(circle at 86px 13px, rgba(255, 255, 255, 0.45) 1px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 0%, #1e315d, transparent 65%);
+  background-size: 113px 101px, 157px 139px, 193px 167px, 100% 900px;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+}
+
+h1.title {
+  color: #f4f7ff;
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  text-shadow: 0 0 24px rgba(127, 169, 255, 0.55);
+}
+
+.wrapper {
+  width: calc(100% - 2rem);
+  max-width: 60rem;
+}
+
+#container {
+  background: #13213f;
+  border-color: #405684;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.download-bar,
+.current-section {
+  background-color: #172749;
+  border-color: #405684;
+}
+
+.download-bar {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+#main {
+  background-color: #f7f9ff;
+}

@@ -15,7 +15,7 @@ Houston, we have a problem.
 **GitHub Repository URL:**
 <https://github.com/upenn-embedded/ese5190f26-t01-final-project>
 
-**GitHub Pages Website URL:** <https://upenn-embedded.github.io/ese5190f26-t01-final-project/>
+**GitHub Pages Website URL:** <https://upenn-embedded.github.io/houston-we-have-a-problem/>
 
 ## Final Report
 
