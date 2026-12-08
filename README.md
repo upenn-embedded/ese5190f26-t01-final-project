@@ -242,25 +242,32 @@ We learned a lot. Between writing I2C, USART, motor, and IMU drivers, to learnin
 
 What went well?
 
-- Working as a team, splitting up work evenly and holding each other accountable for the work that we were doing.
-- Knowing when to push to add features that are worthwhile and knowing when to hold back.
+- We worked well as a team, splitting up work evenly and holding each other accountable for the work that we were doing.
+- We tested individual components and sections of the system before combining them into the final system
+- We successfully met our Sprint and MVP deadlines and allowed us to focus on integration and troubleshooting on our final week
+- We knew when to push to add features that are worthwhile and knowing when to hold back.
 
 What accomplishments are you proud of?
 
+- We displayed the real-time orientation data on a laptop through Bluetooth
+-We overcame unexpected hardware and software issues before the final demonstration
 - Writing the external interrupt for the IMU. Following through with every hardware and software requirement we set out to accomplish (within reason)
 
 What did you learn/gain from this experience?
 
-- Learned that the length of I2C communcation wiring ACTUALLY matters. When it's said in class you kind of don't have any concept for what the limited length is, now we do.
-- On a serious note, gained exposure to writing drivers for different devices, understanding how to search a massive datasheet for specific information that we need, 
+- We earned that the length of I2C communcation wiring ACTUALLY matters. When it's said in class you kind of don't have any concept for what the limited length is, now we do. 
+On a serious note, we gained exposure to writing drivers for different devices, understanding how to search a massive datasheet for specific information that we need. We also gained experience using oscilloscopes and serial monitors to identify issues and debug code.
 
 Did you have to change your approach?
 
 - Originally, we thought that all team members would touch every part of this project. Due to conflicting schedules, interest in some parts of the project over others, and practical experience, this quickly became infeasible, so we pivotted to splitting the remaining work evenly between machining the rocket, writing the motor/IMU drivers, and handling the bluetooth communication. This allowed each member to focus on their own subfield and surprisingly made it easier come together and combine all of our work to create a functioning product.
+Originally, we planned to use both the gyroscope and accelerometer measurements but determined that pitch and roll from the accelerometer were sufficient.
+We also changed the mechanical design from internally mounted electronics to externally mounted electronics.
 
 What could have been done differently?
 
 - We realized close to the due date that we were not meeting one of the topic requirements (power management) that we set out to originally accomplish. It became apparent that this would be too difficult to try and implment so we needed to pivot and meet a different requirement. This is when implementing an ISR was floated around. While still working towards finishing the project, we tasked one team memeber with trying to work on this. It ended up all working out, and adding the ISR implemented a feature that was visibly more interesting than any sort of power management could have been, however, it would have saved us a lot of time and energy if we had caught this sooner.
+
 
 Did you encounter obstacles that you didn’t anticipate?
 
@@ -268,8 +275,8 @@ Did you encounter obstacles that you didn’t anticipate?
 
 What could be the next step for this project?
 
-- Next steps would be actually trying to launch this and see how it performs in real time.
-
+A cool next step (in the far future) would be actually trying to launch this rocket and see how it performs in real time.
+Another thing we could do is improve the orientation estimation by combining accelerometer and gyrocscope measurmeents. Additionally, we could measure battery life and improve our power system.
 ## References
 
 
