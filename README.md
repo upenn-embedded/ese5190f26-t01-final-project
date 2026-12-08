@@ -22,21 +22,43 @@ Houston, we have a problem.
 ### 1. Video
 
 [Demo Video](https://www.youtube.com/watch?v=zcx_HOvTiCg)
+
 [Another Demo Video](https://www.youtube.com/watch?v=jca4FXP1cNg)
 
 ### 2. Images
 
-| Final build | Final build |
-| :---: | :---: |
-| <img src="general_images/IMG_8215.jpg" alt="First view of the completed rocket" width="300"><br>*A front view of the completed rocket. Showcasing our button and LED which indicates the mode we're in.* | <img src="general_images/IMG_8214%20.jpg" alt="Second view of the completed rocket" width="300"><br>*The completed rocket from an additional angle.* |
-
-<img src="general_images/rocket.jpg" alt="Additional photo of the rocket" width="480">
-
-*All of us posing in front of the rocket.*
-
-<img src="general_images/happy_rocket.JPG" alt="The rocket displayed in front of a group of people" width="480">
-
-*Graham reacting to the ISR working in action.*
+<table class="photo-grid">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/IMG_8215.jpg" alt="First view of the completed rocket" width="300"><br>
+      <em>A front view of the completed rocket. Showcasing our button and LED which indicates the mode we're in.</em>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/IMG_8214%20.jpg" alt="Second view of the completed rocket" width="300"><br>
+      <em>The completed rocket from an additional angle.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/rocket.jpg" alt="Additional photo of the rocket" width="300"><br>
+      <em>All of us posing in front of the rocket.</em>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/happy_rocket.JPG" alt="The rocket displayed in front of a group of people" width="300"><br>
+      <em>Graham reacting to the ISR working in action.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/IMG_7038.jpg" alt="Internal IMU" width="300"><br>
+      <em>The rocket's internal IMU.</em>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="general_images/IMG_7036.jpg" alt="Graham using a logic analyzer" width="300"><br>
+      <em>Graham using the logic analyzer to try and debug communication issues between the IMU and ATMEGA328PB.</em>
+    </td>
+  </tr>
+</table>
 
 ### 3. Results
 

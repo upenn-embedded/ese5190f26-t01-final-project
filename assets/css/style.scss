@@ -45,3 +45,22 @@ h1.title {
 #main {
   background-color: #f7f9ff;
 }
+
+#main .photo-grid {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#main .photo-grid td {
+  width: 50%;
+  text-align: center;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+#main .photo-grid img {
+  width: 100%;
+  max-width: 300px;
+  height: clamp(8rem, 42vw, 22rem);
+  object-fit: contain;
+}
