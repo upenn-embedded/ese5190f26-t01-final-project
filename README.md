@@ -61,7 +61,7 @@ Houston, we have a problem.
   <tr>
     <td colspan="2" align="center" valign="top">
       <img src="verification_schematic_images/Circuit%20Model.png" alt="circuit model" width="900"><br>
-      <em>Our rocket's circuit model.</em>
+      <em>Our rocket's simplified circuit model.</em>
     </td>
   </tr>
 </table>
@@ -90,7 +90,7 @@ The final prototype was evaluated against the six hardware requirements establis
 | ID | Requirement | Testing Procedure | Results | Evidence |
 | --- | --- | --- | --- | --- |
 | **HRS-01** | Drive four servo motors using PWM at 50 Hz with a range of motion of ±45°. | The PWM period was measured using an oscilloscope during Sprint 1. The fins were commanded to their maximum positive and negative positions to demonstrate their range of motion. | Four servo motors were successfully controlled using Timer 1 and Timer 3 on the ATmega328PB. Four individual PWM outputs were configured to operate at 50 Hz, with desired fin angles between −45° and +45°. | Add two pictures demonstrating 45° displacement. |
-| **HRS-02** | Use an LSM6DSO IMU communicating through I2C to estimate the rocket's orientation. | The rocket was tilted in different directions while the IMU measurements and calculated orientation values were monitored. | I2C communication was successfully established using SDA and SCL. Accelerometer measurements were used to calculate pitch and roll, which served as inputs to the automatic fin control system. | ![IMU Data](IMU%20data.png) |
+| **HRS-02** | Use an LSM6DSO IMU communicating through I2C to estimate the rocket's orientation. | The rocket was tilted in different directions while the IMU measurements and calculated orientation values were monitored. | I2C communication was successfully established using SDA and SCL. Accelerometer measurements were used to calculate pitch and roll, which served as inputs to the automatic fin control system. | ![IMU Data](verification_schematic_images/IMU%20data.png) |
 | **HRS-03** | Communicate with a PC through a Bluetooth module using USART1 at 9600 baud. | Not selected for formal validation. | The ATmega328PB communicated with the ESP32-S3 through USART1 at 9600 baud. A logic level shifter accommodated the different operating voltages. The ESP32-S3 transmitted orientation data to the laptop through BLE. A separate serial interface operating at 115200 baud was used for debugging. | — |
 | **HRS-04** | Power all devices using a battery supply and provide a regulated 5 V supply to the MCU. | The electronic components were connected to battery packs to evaluate operation independently of an external wired power source. | Battery packs were incorporated into the system to support portable operation. |
 | **HRS-05** | Include a mode selection button, linear slider for manual control, and LED to indicate the selected mode. | Not selected for formal validation. | The push button allowed the user to switch between operating modes. The B10K slider controlled fin positions between −45° and +45° in manual mode, and the LED indicated the selected mode. | — |
