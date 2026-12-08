@@ -51,8 +51,11 @@ h1.title {
   table-layout: fixed;
 }
 
-#main .photo-grid td {
+#main .photo-grid td[width="50%"] {
   width: 50%;
+}
+
+#main .photo-grid td {
   text-align: center;
   vertical-align: top;
   overflow-wrap: anywhere;

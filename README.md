@@ -59,13 +59,9 @@ Houston, we have a problem.
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="verification_schematic_images/Circuit Model.png" alt="circuit model" width="300"><br>
-      <em>Our rockets circuit model.</em>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="verification_schematic_images/New_block.png" alt="block diagram" width="300"><br>
-      <em>A block diagram that illustrates the main components of our rocket.</em>
+    <td colspan="2" align="center" valign="top">
+      <img src="verification_schematic_images/Circuit%20Model.png" alt="circuit model" width="900"><br>
+      <em>Our rocket's circuit model.</em>
     </td>
   </tr>
 </table>
