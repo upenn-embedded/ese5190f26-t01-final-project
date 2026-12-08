@@ -60,7 +60,5 @@ h1.title {
 
 #main .photo-grid img {
   width: 100%;
-  max-width: 300px;
-  height: clamp(8rem, 42vw, 22rem);
-  object-fit: contain;
+  height: auto;
 }

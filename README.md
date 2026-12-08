@@ -15,7 +15,7 @@ Houston, we have a problem.
 **GitHub Repository URL:**
 <https://github.com/upenn-embedded/ese5190f26-t01-final-project>
 
-**GitHub Pages Website URL:** <https://upenn-embedded.github.io/houston-we-have-a-problem/>
+**GitHub Pages Website URL:** <https://upenn-embedded.github.io/ese5190f26-t01-final-project/>
 
 ## Final Report
 
@@ -40,11 +40,11 @@ Houston, we have a problem.
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="general_images/rocket.jpg" alt="Additional photo of the rocket" width="300"><br>
+      <img src="general_images/rocket.jpg" alt="Additional photo of the rocket" width="440"><br>
       <em>All of us posing in front of the rocket.</em>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="general_images/happy_rocket.JPG" alt="The rocket displayed in front of a group of people" width="300"><br>
+      <img src="general_images/happy_rocket.JPG" alt="The rocket displayed in front of a group of people" width="440"><br>
       <em>Graham reacting to the ISR working in action.</em>
     </td>
   </tr>
