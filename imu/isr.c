@@ -35,6 +35,7 @@ void mcu_int1_init(){
 
 ISR(INT1_vect){
 
+    // on ISR trigger, set tiltflag to 1
     tiltFlag = 1;
 }
 
